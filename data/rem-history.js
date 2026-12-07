@@ -108,6 +108,33 @@ window.REM_HISTORY = {
       tcPath: { '2026-09':1530.397708358,'2026-10':1565,'2026-11':1600,'2026-12':1629.580206637178,'2027-01':1661.088197986527,'2027-02':1695 },
       dec26: { tc: 1629.580206637178, ipc_yoy: 30.0, tamar: 23.45 }
     },
+    '2026-11': {
+      label:'REM nov-26',published:'2026-12-04',
+      source:'https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/',
+      officialPdf:'https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-2026-11.pdf',
+      officialExcel:'https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-tablas-2026-11.xlsx',
+      participants:45,
+      precision:'official_pdf_rounded',
+      next:{period:'2026-12',tc:1616,ipc:1.9,tamar:24},
+      ipcPath:{'2026-11':1.8,'2026-12':1.9,'2027-01':1.8,'2027-02':1.7,'2027-03':1.8,'2027-04':1.7,'2027-05':1.6},
+      tamarPath:{'2026-12':24,'2027-01':24.08,'2027-02':23.93,'2027-03':23.80,'2027-04':23.67,'2027-05':23.50},
+      tcPath:{'2026-12':1616,'2027-01':1644.9,'2027-02':1674.3,'2027-03':1701.5,'2027-04':1729.8,'2027-05':1760.7},
+      dec26:{tc:1616,ipc_yoy:31.1,tamar:24},
+      next12:{horizon:'2027-11',ipc_yoy:23.5,tc:2008.3,participants:41},
+      annual:{
+        ipc_2026_yoy:31.1,ipc_2027_yoy:23.2,ipc_2028_yoy:17.1,
+        core_ipc_2026_yoy:28,core_ipc_2027_yoy:22.5,core_ipc_2028_yoy:16,
+        tc_dec26:1616,tc_dec27:2028,
+        tamar_dec26:24,tamar_dec27:22.45,
+        gdp_2026:0.6,gdp_2027:1.7,gdp_2028:2.9,
+        exports_2026:105000,exports_2027:110029,
+        imports_2026:75009,imports_2027:80677,
+        primary_2026:15220,primary_2027:18479,
+        unemployment_2026_q4:7.8,unemployment_2027_q4:7.9
+      },
+      activityQuarterly:{'2026-Q3':-1.8,'2026-Q4':1.5,'2027-Q1':0.9},
+      notes:'BCRA REM noviembre 2026, informe PDF publicado 04/12/2026. Medianas redondeadas tal como se muestran en el informe. El XLSX original está enlazado pero no fue descargable en esta actualización.'
+    },
     '2026-10': {
       label: 'REM oct-26', published: '2026-11-05',
       source: 'https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/',
