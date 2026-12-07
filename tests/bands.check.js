@@ -9,7 +9,7 @@ const {create,impliedRate,KINDS}=require(path.join(root,'data/bands-model.js'));
 const H=sb.window.BANDS_HISTORY,REM=sb.window.REM_HISTORY;
 const near=(a,b,tol,label)=>{assert.ok(Math.abs(a-b)<=tol,`${label}: ${a} vs ${b} (tol ${tol})`);return `${label}: ${a.toFixed(4)} ✓`};
 const out=[];
-const m=create({rows:H.rows,rem:REM});
+const m=create({rows:H.rows,rem:REM,vintage:'2026-10'});
 
 /* 1) valores oficiales de control (Excel BCRA) */
 [['2026-09-30',1919.40],['2026-10-22',1942.50],['2026-10-30',1950.97],['2026-11-30',1989.12]].forEach(([d,v])=>{
@@ -71,6 +71,21 @@ assert.ok(by['2027-08'].techo>og['2027-08'].techo,'el escenario REM supera al or
 
 /* 8) los datos oficiales no se alteran al proyectar */
 const before=JSON.stringify(H.rows);m.projection('rem','2027-12-31');m.monthly('original','2026-12','2027-12');assert.equal(JSON.stringify(H.rows),before);
+
+
+/* 9) Nueva vintage noviembre: mantener históricos y validar parámetros vigentes. */
+const novModel=create({rows:H.rows,rem:REM,vintage:'2026-11'});
+assert.equal(novModel.vintageKey,'2026-11');
+assert.equal(REM.vintages['2026-11'].precision,'official_pdf_rounded');
+assert.equal(REM.vintages['2026-11'].ipcPath['2026-12'],1.9);
+assert.equal(REM.vintages['2026-11'].annual.ipc_2027_yoy,23.2);
+assert.equal(REM.vintages['2026-11'].dec26.tc,1616);
+const novMonths=Object.fromEntries(novModel.monthly('rem','2026-12','2027-12').map(x=>[x.ym,x]));
+assert.ok(Number.isFinite(novMonths['2027-12'].techo));
+assert.equal(novMonths['2027-02'].ipcRef,'2026-12');
+assert.equal(novMonths['2027-02'].rate,1.9);
+assert.equal(novMonths['2026-12'].rate,2.2);
+out.push('REM noviembre: sendero y ancla observado controlados ✓');
 
 console.log(out.join('\n'));
 console.log('\nOK · bands.check.js · '+KINDS.length+' clasificaciones · '+H.rows.length+' filas oficiales');
