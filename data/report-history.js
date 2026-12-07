@@ -3,6 +3,7 @@
 (function(){
   const REPORTS=[
     {period:'2026-11',label:'Noviembre 2026',vintage:'REM nov-26',published:'4 dic 2026',
+      webReport:'reports/2026-11/index.html',
       sourcePage:'https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/',
       officialPdf:'https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-2026-11.pdf',
       officialExcel:'https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-tablas-2026-11.xlsx',
@@ -102,6 +103,7 @@
         <div class="report-meta">${r.vintage} · publicado ${r.published} · fuente primaria BCRA</div>
       </div>
       <div class="report-actions">
+        ${r.webReport?`<a class="report-btn" href="${r.webReport}" target="_blank" rel="noopener noreferrer">Informe web ↗</a>`:""}
         ${r.desktop&&r.customReady?`<a class="report-btn" href="${r.desktop.path}" download="${r.desktop.filename}">Descargar PDF · PC ↓</a>`:`<button class="report-btn" disabled>PDF PC · pendiente</button>`}
         ${r.mobile&&r.customReady?`<a class="report-btn secondary" href="${r.mobile.path}" download="${r.mobile.filename}">Descargar PDF · Mobile ↓</a>`:`<button class="report-btn secondary" disabled>PDF Mobile · pendiente</button>`}
         <a class="report-btn secondary" href="${r.officialPdf}" target="_blank" rel="noopener noreferrer">OFICIAL · PDF ↗</a>
