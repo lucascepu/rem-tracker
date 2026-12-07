@@ -64,11 +64,11 @@
     const wrap=panel.querySelector('.tbl-wrap');if(!wrap)return;let html='<table style="min-width:820px"><thead><tr><th>Mes</th>';
     vintages.forEach(v=>html+='<th>'+hist[v].label+'</th>');html+='<th>Real / observado</th><th>Desvío vs REM previo</th></tr></thead><tbody>';
     periods.forEach(period=>{const [y,m]=period.split('-').map(Number),pd=new Date(Date.UTC(y,m-2,1)),prior=`${pd.getUTCFullYear()}-${String(pd.getUTCMonth()+1).padStart(2,'0')}`;let real=NaN;
-      if(variable==='tc'&&period<currentYM()){const fx=(typeof fxMonthly!=='undefined')?fxMonthly:{};real=fx?.[period]?.avg==null?NaN:Number(fx[period].avg)}
+      if(variable==='tc'){const row=window.A3500_HISTORY?.monthly?.[period];real=row?.closed&&Number.isFinite(row.avg)?row.avg:NaN}
       const priorForecast=Number(hist[prior]?.[pathKey]?.[period]??hist[prior]?.next?.[variable]);let err=NaN;if(Number.isFinite(real)&&Number.isFinite(priorForecast))err=variable==='tc'?((real/priorForecast)-1)*100:real-priorForecast;
       html+='<tr'+(Number.isFinite(real)?' class="cur-row"':'')+'><td>'+periodLabel(period)+'</td>';vintages.forEach(v=>{const raw=hist[v]?.[pathKey]?.[period];const val=raw==null?NaN:Number(raw);html+=Number.isFinite(val)?'<td'+(v===prior?' class="hi"':'')+'>'+fmt(val)+'</td>':'<td class="nd">—</td>'});
       html+=Number.isFinite(real)?'<td class="hi">'+fmt(real)+'</td>':'<td class="nd">—</td>';if(Number.isFinite(err)){const ok=Math.abs(err)<=1.0000001,cls=ok?'b-ok':'b-warn';html+='<td><span class="badge '+cls+'">'+(err>=0?'+':'')+err.toFixed(1).replace('.',',')+'% vs REM</span></td>'}else html+='<td><span class="badge b-pend">pendiente</span></td>';html+='</tr>'});
-    html+='</tbody></table>';wrap.innerHTML=html;const note=panel.querySelector('.note');if(note)note.innerHTML=variable==='tc'?'TC real = <strong>promedio mensual SIOPEL</strong>. Septiembre cerrado; el cierre 30/9 fue $1.517 y el promedio mensual se calcula automáticamente desde la serie diaria.':'TAMAR REM = promedio mensual de días hábiles. El dato real se incorpora solo cuando está disponible automáticamente desde BCRA.';
+    html+='</tbody></table>';wrap.innerHTML=html;const note=panel.querySelector('.note');if(note)note.innerHTML=variable==='tc'?'TC real = <strong>promedio mensual oficial A3500 (BCRA)</strong>. La base diaria histórica y los promedios se archivan en REM Tracker; diciembre de 2026 es parcial y se excluye de Accuracy.':'TAMAR REM = promedio mensual de días hábiles. El dato real se incorpora solo cuando está disponible automáticamente desde BCRA.';
   }
   window.refreshRemFxSenderos=()=>renderLatestPathTable('tc');
   renderLatestPathTable('tc');renderLatestPathTable('tamar');
@@ -77,8 +77,8 @@
     if(variable==='ipc'){const raw=window.REM_HISTORY?.actualIpc?.[period];return raw==null?NaN:Number(raw)}
     if(variable==='tc'){
       if(period>=currentYM()) return NaN;
-      const hist=(typeof fxMonthly!=='undefined')?fxMonthly:{};
-      return hist?.[period]?.avg==null?NaN:Number(hist[period].avg);
+      const row=window.A3500_HISTORY?.monthly?.[period];
+      return row?.closed&&Number.isFinite(row.avg)?row.avg:NaN;
     }
     if(variable==='tamar'){
       const app=(typeof DATA!=='undefined')?DATA:null;
