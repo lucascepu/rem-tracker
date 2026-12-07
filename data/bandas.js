@@ -1,5 +1,5 @@
 /* Bandas cambiarias: BCRA official business-day prices Nov-Dec 2026, then forecast based on REM Nov 2026.
-   Official publication checked 2026-11-13. Model uses calendar-day geometric allocation, not official daily BCRA rate.
+   Official Nov-Dec series retained from BCRA, last checked 2026-11-13. Model uses calendar-day geometric allocation, not official daily BCRA rate.
    Jun-Nov 2027 CPI is model-derived from the 12-month expectation Nov-2027 23.5%; December extrapolates that rate. */
 (function(){
   const main=document.querySelector('main'),nav=document.querySelector('.main-tabs');
@@ -19,7 +19,7 @@
     ?Math.pow((1+expectedAnnual/100)/sixKnown.reduce((p,x)=>p*(1+x/100),1),1/6)-1 :NaN;
   const assumptions={};
   ['2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05'].forEach(m=>assumptions[m]=ipc[m]);
-  // REM Oct may store monthly Nov/Dec directly; all values are explicit and should be required.
+  // REM noviembre contiene proyecciones mensuales explícitas; all values are explicit and should be required.
   if(!Number.isFinite(assumptions['2026-11']))assumptions['2026-11']=1.8;
   if(!Number.isFinite(assumptions['2026-12']))assumptions['2026-12']=1.9;
   for(let m=6;m<=12;m++)assumptions['2027-'+String(m).padStart(2,'0')]=tail*100;
@@ -53,7 +53,7 @@
       <div class="band-kpi"><div class="band-kpi-label">Techo oficial · 31/12/2026</div><div class="band-kpi-value">$${fmt(2032.88)}</div><div class="band-help">Valor diario BCRA · no estimado</div></div>
       <div class="band-kpi"><div class="band-kpi-label">Techo simulado · 31/12/2027</div><div class="band-kpi-value">$${closes.length?fmt(closes[closes.length-1].upper):'—'}</div><div class="band-help">Modelo REM + supuestos explícitos</div></div>
     </div>
-    <p class="band-help">La banda se ajusta según IPC INDEC con rezago de dos meses (T−2). Las fechas publicadas para noviembre y diciembre 2026 son valores diarios <strong>oficiales BCRA</strong>; no se recalculan. Enero–junio 2027 aplica las medianas mensuales del REM noviembre. Agosto–diciembre utiliza IPC mensual imputado de ${Number.isFinite(tail)?(tail*100).toFixed(4).replace('.',','):'—'}%, compatible con la inflación interanual REM próximos 12 meses a noviembre 2027 (23,5%); para diciembre 2027 es extrapolación. La composición de medianas no es una predicción oficial.</p>
+    <p class="band-help">La banda se ajusta según IPC INDEC con rezago de dos meses (T−2). Las fechas publicadas para noviembre y diciembre 2026 son valores diarios <strong>oficiales BCRA</strong>; no se recalculan. Enero–julio 2027 aplica las medianas mensuales del REM noviembre. Agosto–diciembre utiliza IPC mensual imputado de ${Number.isFinite(tail)?(tail*100).toFixed(4).replace('.',','):'—'}%, compatible con la inflación interanual REM próximos 12 meses a noviembre 2027 (23,5%); para diciembre 2027 es extrapolación. La composición de medianas no es una predicción oficial.</p>
     <div class="band-actions"><button class="band-dl" id="download-bandas">Descargar bandas diarias · CSV</button>
       <a class="band-a" href="https://www.bcra.gob.ar/regimen-de-bandas-cambiarias/" target="_blank" rel="noopener noreferrer">Valores diarios oficiales BCRA ↗</a>
       <a class="band-a" href="https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf" target="_blank" rel="noopener noreferrer">IPC octubre INDEC ↗</a>
