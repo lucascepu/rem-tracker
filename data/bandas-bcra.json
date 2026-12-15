@@ -345,6 +345,78 @@
       "forecast_12_month_inflation": {
         "horizon": "2027-11",
         "yoy_pct": 23.5
+      },
+      "monthly_fx_percentiles": {
+        "2026-12": {
+          "p10": 1594,
+          "p25": 1608,
+          "median": 1616,
+          "p75": 1626,
+          "p90": 1637,
+          "participants": 45
+        },
+        "2027-01": {
+          "p10": 1617,
+          "p25": 1630,
+          "median": 1645,
+          "p75": 1661,
+          "p90": 1671,
+          "participants": 45
+        },
+        "2027-02": {
+          "p10": 1641,
+          "p25": 1659,
+          "median": 1674,
+          "p75": 1688,
+          "p90": 1707,
+          "participants": 45
+        },
+        "2027-03": {
+          "p10": 1666,
+          "p25": 1685,
+          "median": 1701,
+          "p75": 1720,
+          "p90": 1744,
+          "participants": 45
+        },
+        "2027-04": {
+          "p10": 1684,
+          "p25": 1712,
+          "median": 1730,
+          "p75": 1751,
+          "p90": 1784,
+          "participants": 45
+        },
+        "2027-05": {
+          "p10": 1699,
+          "p25": 1730,
+          "median": 1761,
+          "p75": 1788,
+          "p90": 1811,
+          "participants": 44
+        },
+        "2027-11": {
+          "p10": 1804,
+          "p25": 1938,
+          "median": 2008,
+          "p75": 2119,
+          "p90": 2164,
+          "participants": 41
+        },
+        "2027-12": {
+          "p10": 1904,
+          "p25": 1978,
+          "median": 2028,
+          "p75": 2126,
+          "p90": 2242,
+          "participants": 44
+        }
+      },
+      "percentiles_source": {
+        "title": "BCRA REM noviembre 2026, Cuadro 10.4, p. 16",
+        "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-2026-11.pdf#page=16",
+        "precision": "official_pdf_rounded",
+        "scope": "dic-26 a may-27; nov-27 y dic-27 separados"
       }
     }
   ],
