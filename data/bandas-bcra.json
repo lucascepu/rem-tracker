@@ -3,7 +3,7 @@
   "dataset": "REM_TRACKER_BCRA_FX_BANDS",
   "publisher": "REM Tracker (lucascepu/rem-tracker)",
   "source_of_truth": "https://github.com/lucascepu/rem-tracker",
-  "date_of_snapshot": "2026-10-22",
+  "date_of_snapshot": "2026-12-15",
   "currency": "ARS/USD",
   "unit": "pesos por USD",
   "assumptions": {
@@ -13,7 +13,7 @@
     "historical_official_end": "2026-11-30",
     "future_official_values_can_be_published": true,
     "projected_after": "2026-11-30",
-    "vintage_used": "2026-10",
+    "vintage_used": "2026-11",
     "projected_start": "2026-12-01",
     "projection_end": "2027-12-31",
     "missing_monthly_REM": "Use implied flat monthly rate from REM 12-month YoY; not an official individual monthly forecast",
@@ -27,22 +27,23 @@
     "indec_page": "https://www.indec.gob.ar/Nivel3/Tema/3/5"
   },
   "implied_inflation": {
-    "rate_pct": 1.6140784803148955,
+    "rate_pct": 1.7990208163591426,
     "months": [
-      "2027-05",
       "2027-06",
       "2027-07",
       "2027-08",
       "2027-09",
-      "2027-10"
+      "2027-10",
+      "2027-11"
     ],
-    "horizon": "2027-10",
-    "yoy_pct": 21.8
+    "horizon": "2027-11",
+    "yoy_pct": 23.5
   },
   "counts": {
     "official_daily": 220,
     "projection_weekdays": 284,
-    "monthly": 24
+    "monthly": 24,
+    "projected_daily": 284
   },
   "ipc_observed": [
     {
@@ -318,6 +319,32 @@
       "forecast_12_month_inflation": {
         "horizon": "2027-10",
         "yoy_pct": 21.8
+      }
+    },
+    {
+      "id": "2026-11",
+      "published": "2026-12-04",
+      "source": "https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/",
+      "monthly_ipc_path": {
+        "2026-11": 1.8,
+        "2026-12": 1.9,
+        "2027-01": 1.8,
+        "2027-02": 1.7,
+        "2027-03": 1.8,
+        "2027-04": 1.7,
+        "2027-05": 1.6
+      },
+      "monthly_fx_mean_path": {
+        "2026-12": 1616,
+        "2027-01": 1644.9,
+        "2027-02": 1674.3,
+        "2027-03": 1701.5,
+        "2027-04": 1729.8,
+        "2027-05": 1760.7
+      },
+      "forecast_12_month_inflation": {
+        "horizon": "2027-11",
+        "yoy_pct": 23.5
       }
     }
   ],
@@ -1866,1991 +1893,1991 @@
   "projected_daily": [
     {
       "date": "2026-12-01",
-      "piso": 698.0308797529593,
-      "techo": 1990.2650306643372,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 697.9389790423061,
+      "techo": 1990.5168198450342,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-02",
-      "piso": 697.6219991533851,
-      "techo": 1991.4107204619709,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 697.4383174884264,
+      "techo": 1991.9146205789436,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-03",
-      "piso": 697.2133580609009,
-      "techo": 1992.5570697723288,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 696.9380150805451,
+      "techo": 1993.3134028905379,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-04",
-      "piso": 696.8049563352122,
-      "techo": 1993.7040789750572,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 696.4380715610316,
+      "techo": 1994.7131674691104,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-07",
-      "piso": 695.5811859572084,
-      "techo": 1997.14906973721,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 694.9403917591603,
+      "techo": 1998.9183617068936,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-08",
-      "piso": 695.1737402974012,
-      "techo": 1998.2987223102584,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 694.4418812205035,
+      "techo": 2000.3220622559984,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-09",
-      "piso": 694.7665333041494,
-      "techo": 1999.4490366771902,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 693.9437282848298,
+      "techo": 2001.7267485258158,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-10",
-      "piso": 694.3595648376512,
-      "techo": 2000.600013218965,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 693.4459326956153,
+      "techo": 2003.132421208548,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-11",
-      "piso": 693.9528347581862,
-      "techo": 2001.7516523167615,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 692.9484941965198,
+      "techo": 2004.5390809968844,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-14",
-      "piso": 692.7340734460173,
-      "techo": 2005.2105487613633,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 691.458318679307,
+      "techo": 2008.7649899297032,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-15",
-      "piso": 692.3282955191205,
-      "techo": 2006.3648418994264,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 690.9623059809647,
+      "techo": 2010.1756050770769,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-16",
-      "piso": 691.922755281883,
-      "techo": 2007.5197995026997,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 690.4666490937975,
+      "techo": 2011.5872108008016,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-17",
-      "piso": 691.5174525950753,
-      "techo": 2008.6754219536804,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 689.9713477625668,
+      "techo": 2012.99980779649,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-18",
-      "piso": 691.1123873195488,
-      "techo": 2009.831709635086,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 689.476401732217,
+      "techo": 2014.413396760243,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-21",
-      "piso": 689.8986145703976,
-      "techo": 2013.3045678923324,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 687.9936928986424,
+      "techo": 2018.6601224282333,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-22",
-      "piso": 689.4944975501437,
-      "techo": 2014.4635203270207,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 687.5001655249188,
+      "techo": 2020.0776862350358,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-23",
-      "piso": 689.0906172466517,
-      "techo": 2015.6231399090284,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 687.0069921795404,
+      "techo": 2021.496245497747,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-24",
-      "piso": 688.6869735212617,
-      "techo": 2016.7834270223968,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 686.5141726085475,
+      "techo": 2022.9158009154057,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-25",
-      "piso": 688.283566235395,
-      "techo": 2017.9443820513884,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 686.0217065581626,
+      "techo": 2024.336353187542,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-28",
-      "piso": 687.0747616303651,
-      "techo": 2021.4312584780441,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 684.5464269956101,
+      "techo": 2028.6039981334868,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-29",
-      "piso": 686.6722987184274,
-      "techo": 2022.5948890165773,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 684.0553724935206,
+      "techo": 2030.028544828663,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-30",
-      "piso": 686.2700715543364,
-      "techo": 2023.7591893953659,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 683.5646702458795,
+      "techo": 2031.4540918833418,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2026-12-31",
-      "piso": 685.8680799999995,
-      "techo": 2024.9241600000012,
-      "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "piso": 683.0743199999995,
+      "techo": 2032.8806400000058,
+      "status": "ESTIMADO TÉCNICO",
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-01-01",
-      "piso": 685.4888299548692,
-      "techo": 2026.0255685826178,
+      "piso": 682.6742003983936,
+      "techo": 2034.0508613389584,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-04",
-      "piso": 684.3523375912358,
-      "techo": 2029.3333901416324,
+      "piso": 681.4752472958369,
+      "techo": 2037.565568712514,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-05",
-      "piso": 683.973925674302,
-      "techo": 2030.437197018475,
+      "piso": 681.0760643717119,
+      "techo": 2038.7384869159275,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-06",
-      "piso": 683.5957229998461,
-      "techo": 2031.5416042844045,
+      "piso": 680.6771152741384,
+      "techo": 2039.9120803060111,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-07",
-      "piso": 683.2177294521676,
-      "techo": 2032.646612265988,
+      "piso": 680.2783998661492,
+      "techo": 2041.0863492714343,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-08",
-      "piso": 682.8399449156303,
-      "techo": 2033.7522212899707,
+      "piso": 679.8799180108579,
+      "techo": 2042.2612942010896,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-11",
-      "piso": 681.7078442174593,
-      "techo": 2037.0726578864264,
+      "piso": 678.6858723935056,
+      "techo": 2045.7901886677357,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-12",
-      "piso": 681.3308945704001,
-      "techo": 2038.1806743510085,
+      "piso": 678.2883233817413,
+      "techo": 2046.9678413477272,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-13",
-      "piso": 680.9541533572583,
-      "techo": 2039.2892934943811,
+      "piso": 677.8910072394431,
+      "techo": 2048.1461719397757,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-14",
-      "piso": 680.5776204627804,
-      "techo": 2040.3985156443568,
+      "piso": 677.4939238302046,
+      "techo": 2049.325180834119,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-15",
-      "piso": 680.2012957717768,
-      "techo": 2041.5083411289265,
+      "piso": 677.0970730176996,
+      "techo": 2050.5048684212193,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-18",
-      "piso": 679.0735697686717,
-      "techo": 2044.8414408727854,
+      "piso": 675.9079147985184,
+      "techo": 2054.0480072470637,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-19",
-      "piso": 678.6980767409432,
-      "techo": 2045.9536829792096,
+      "piso": 675.5119930112794,
+      "techo": 2055.2304135143168,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-20",
-      "piso": 678.3227913416957,
-      "techo": 2047.0665300628602,
+      "piso": 675.1163031403388,
+      "techo": 2056.413500430014,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-21",
-      "piso": 677.9477134561215,
-      "techo": 2048.1799824528,
+      "piso": 674.7208450498485,
+      "techo": 2057.5972683859695,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-22",
-      "piso": 677.572842969476,
-      "techo": 2049.2940404782703,
+      "piso": 674.3256186040403,
+      "techo": 2058.781717774221,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-25",
-      "piso": 676.4494747566185,
-      "techo": 2052.6398516629715,
+      "piso": 673.1413277782159,
+      "techo": 2062.339158456525,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-26",
-      "piso": 676.0754327195116,
-      "techo": 2053.756335526566,
+      "piso": 672.7470265550414,
+      "techo": 2063.5263374988635,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-27",
-      "piso": 675.701597508562,
-      "techo": 2054.8734266745882,
+      "piso": 672.352956298899,
+      "techo": 2064.7141999370792,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-28",
-      "piso": 675.3279690094056,
-      "techo": 2055.991125437356,
+      "piso": 671.9591168744967,
+      "techo": 2065.902746164567,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-01-29",
-      "piso": 674.9545471077411,
-      "techo": 2057.1094321453666,
+      "piso": 671.5655081466217,
+      "techo": 2067.0919765749477,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-01",
-      "piso": 673.7612929512343,
-      "techo": 2060.6892935805267,
+      "piso": 670.3195884775719,
+      "techo": 2070.864069989643,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-02",
-      "piso": 673.3145596627593,
-      "techo": 2062.031590220228,
+      "piso": 669.8605093383431,
+      "techo": 2072.256584200463,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-03",
-      "piso": 672.8681225780483,
-      "techo": 2063.3747612082716,
+      "piso": 669.4017446068383,
+      "techo": 2073.6500347816873,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-04",
-      "piso": 672.4219815007052,
-      "techo": 2064.7188071141936,
+      "piso": 668.9432940677301,
+      "techo": 2075.044422362961,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-05",
-      "piso": 671.9761362344642,
-      "techo": 2066.0637285078997,
+      "piso": 668.485157505839,
+      "techo": 2076.439747574353,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-08",
-      "piso": 670.6403733416465,
-      "techo": 2070.103751320352,
+      "piso": 667.1126295338801,
+      "techo": 2080.631355296277,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-09",
-      "piso": 670.1957093597565,
-      "techo": 2071.4521803716825,
+      "piso": 666.6557467320056,
+      "techo": 2082.0304373373024,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-10",
-      "piso": 669.7513402095896,
-      "techo": 2072.8014877659007,
+      "piso": 666.199176833658,
+      "techo": 2083.430460165148,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-11",
-      "piso": 669.3072656956592,
-      "techo": 2074.1516740751435,
+      "piso": 665.7429196245404,
+      "techo": 2084.831424412429,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-12",
-      "piso": 668.8634856226088,
-      "techo": 2075.5027398719208,
+      "piso": 665.2869748905024,
+      "techo": 2086.2333307121853,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-15",
-      "piso": 667.5339100971119,
-      "techo": 2079.5612199181505,
+      "piso": 663.9210133995637,
+      "techo": 2090.4447082630936,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-16",
-      "piso": 667.0913058366028,
-      "techo": 2080.9158093976243,
+      "piso": 663.4663164272738,
+      "techo": 2091.8503891116698,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-17",
-      "piso": 666.6489950421312,
-      "techo": 2082.27128123278,
+      "piso": 663.0119308615105,
+      "techo": 2093.2570151843124,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-18",
-      "piso": 666.2069775191161,
-      "techo": 2083.6276359983685,
+      "piso": 662.5578564890018,
+      "techo": 2094.66458711662,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-19",
-      "piso": 665.7652530731057,
-      "techo": 2084.984874269515,
+      "piso": 662.104093096622,
+      "techo": 2096.0731055446186,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-22",
-      "piso": 664.4418362545179,
-      "techo": 2089.061895873175,
+      "piso": 660.7446666711884,
+      "techo": 2100.304346169434,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-23",
-      "piso": 664.0012821745852,
-      "techo": 2090.4226739253027,
+      "piso": 660.2921450709853,
+      "techo": 2101.7166569490123,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-24",
-      "piso": 663.5610202013303,
-      "techo": 2091.784338364239,
+      "piso": 659.8399333874701,
+      "techo": 2103.1299174108312,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-25",
-      "piso": 663.1210501410736,
-      "techo": 2093.1468897673603,
+      "piso": 659.3880314083914,
+      "techo": 2104.5441281934873,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-02-26",
-      "piso": 662.6813718002641,
-      "techo": 2094.5103287124202,
+      "piso": 658.9364389216431,
+      "techo": 2105.959289936006,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-01",
-      "piso": 661.4369462804764,
-      "techo": 2098.3806145082935,
+      "piso": 657.6487295601895,
+      "techo": 2110.0063886030757,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-02",
-      "piso": 661.071205405456,
-      "techo": 2099.5219779549207,
+      "piso": 657.2635033264347,
+      "techo": 2111.2210071363456,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-03",
-      "piso": 660.705666766474,
-      "techo": 2100.6639622186235,
+      "piso": 656.8785027439197,
+      "techo": 2112.4363248609498,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-04",
-      "piso": 660.3403302517042,
-      "techo": 2101.8065676370807,
+      "piso": 656.4937276804663,
+      "techo": 2113.652342179375,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-05",
-      "piso": 659.9751957493822,
-      "techo": 2102.9497945481544,
+      "piso": 656.109178003974,
+      "techo": 2114.86905949434,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-08",
-      "piso": 658.8810032003863,
-      "techo": 2106.3832076184535,
+      "piso": 654.956879976416,
+      "techo": 2118.5234154491445,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-09",
-      "piso": 658.5166756314474,
-      "techo": 2107.5289238822916,
+      "piso": 654.5732305283074,
+      "techo": 2119.7429367820987,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-10",
-      "piso": 658.1525495170606,
-      "techo": 2108.675263330815,
+      "piso": 654.189805807816,
+      "techo": 2120.963160128668,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-11",
-      "piso": 657.7886247458321,
-      "techo": 2109.822226302991,
+      "piso": 653.8066056833047,
+      "techo": 2122.184085892964,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-12",
-      "piso": 657.4249012064292,
-      "techo": 2110.9698131379696,
+      "piso": 653.4236300232136,
+      "techo": 2123.405714479332,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-15",
-      "piso": 656.334936866773,
-      "techo": 2114.4163202139944,
+      "piso": 652.2760485150169,
+      "techo": 2127.0748212178028,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-16",
-      "piso": 655.9720171425786,
-      "techo": 2115.5664058953803,
+      "piso": 651.893969398547,
+      "techo": 2128.29926514056,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-17",
-      "piso": 655.6092980944702,
-      "techo": 2116.717117138091,
+      "piso": 651.5121140898524,
+      "techo": 2129.524413910605,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-18",
-      "piso": 655.2467796114842,
-      "techo": 2117.8684542823858,
+      "piso": 651.1304824578347,
+      "techo": 2130.7502679336817,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-19",
-      "piso": 654.8844615827181,
-      "techo": 2119.0204176687084,
+      "piso": 650.7490743714723,
+      "techo": 2131.9768276157665,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-22",
-      "piso": 653.7987091136373,
-      "techo": 2122.4800686870617,
+      "piso": 649.6061900772537,
+      "techo": 2135.660744679344,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-23",
-      "piso": 653.4371917939546,
-      "techo": 2123.634540449641,
+      "piso": 649.2256748648323,
+      "techo": 2136.890131061905,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-24",
-      "piso": 653.0758743748999,
-      "techo": 2124.789640159248,
+      "piso": 648.845382544109,
+      "techo": 2138.1202251368654,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-25",
-      "piso": 652.7147567459381,
-      "techo": 2125.9453681574396,
+      "piso": 648.4653129845224,
+      "techo": 2139.3510273116067,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-26",
-      "piso": 652.3538387965955,
-      "techo": 2127.1017247859577,
+      "piso": 648.0854660555871,
+      "techo": 2140.582537993744,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-29",
-      "piso": 651.2722819224622,
-      "techo": 2130.574569873686,
+      "piso": 646.9472597489831,
+      "techo": 2144.281325164208,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-30",
-      "piso": 650.9121615880807,
-      "techo": 2131.7334444446547,
+      "piso": 646.568302039329,
+      "techo": 2145.5156739567788,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-03-31",
-      "piso": 650.5522403818654,
-      "techo": 2132.8929493574524,
+      "piso": 646.1895663090456,
+      "techo": 2146.750733298345,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-01",
-      "piso": 650.2025675387205,
-      "techo": 2134.021786454811,
+      "piso": 645.8203495318735,
+      "techo": 2147.957339879192,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-02",
-      "piso": 649.8530826452737,
-      "techo": 2135.1512209910575,
+      "piso": 645.4513437160595,
+      "techo": 2149.1646246475057,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-05",
-      "piso": 648.8057546531616,
-      "techo": 2138.5431123959193,
+      "piso": 644.3455908317296,
+      "techo": 2152.790551890149,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-06",
-      "piso": 648.4570205488178,
-      "techo": 2139.674939851348,
+      "piso": 643.9774276566557,
+      "techo": 2154.000553222304,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-07",
-      "piso": 648.1084738895987,
-      "techo": 2140.807366328317,
+      "piso": 643.6094748409377,
+      "techo": 2155.2112346499857,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-08",
-      "piso": 647.7601145747522,
-      "techo": 2141.9403921438593,
+      "piso": 643.2417322643814,
+      "techo": 2156.4225965554497,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-09",
-      "piso": 647.4119425035803,
-      "techo": 2143.0740176151758,
+      "piso": 642.8741998068615,
+      "techo": 2157.634639321166,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-12",
-      "piso": 646.3685487459456,
-      "techo": 2146.478495138298,
+      "piso": 641.7728619482941,
+      "techo": 2161.2748566077635,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-13",
-      "piso": 646.0211246435757,
-      "techo": 2147.6145224080797,
+      "piso": 641.4061687670369,
+      "techo": 2162.489626643498,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-14",
-      "piso": 645.6738872822023,
-      "techo": 2148.75115092216,
+      "piso": 641.0396851052174,
+      "techo": 2163.705079455065,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-15",
-      "piso": 645.3268365614517,
-      "techo": 2149.8883809987483,
+      "piso": 640.6734108431214,
+      "techo": 2164.9212154262273,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-16",
-      "piso": 644.9799723810045,
-      "techo": 2151.026212956223,
+      "piso": 640.3073458611029,
+      "techo": 2166.138034940962,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-19",
-      "piso": 643.940498079095,
-      "techo": 2154.4433233002724,
+      "piso": 639.2104054000804,
+      "techo": 2169.7925985896195,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-20",
-      "piso": 643.5943790577428,
-      "techo": 2155.583565968443,
+      "piso": 638.8451763432809,
+      "techo": 2171.0121561227425,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-21",
-      "piso": 643.248446075904,
-      "techo": 2156.7244121119193,
+      "piso": 638.4801559693544,
+      "techo": 2172.2323991225676,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-22",
-      "piso": 642.902699033582,
-      "techo": 2157.865862050091,
+      "piso": 638.1153441590649,
+      "techo": 2173.453327974369,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-23",
-      "piso": 642.5571378308343,
-      "techo": 2159.007916102518,
+      "piso": 637.7507407932442,
+      "techo": 2174.6749430636387,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-26",
-      "piso": 641.5215682614136,
-      "techo": 2162.4377061434584,
+      "piso": 636.6581801719345,
+      "techo": 2178.343909614417,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-27",
-      "piso": 641.1767494186084,
-      "techo": 2163.582179851882,
+      "piso": 636.2944093936688,
+      "techo": 2179.5682735128053,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-28",
-      "piso": 640.8321159164688,
-      "techo": 2164.727259274896,
+      "piso": 635.9308464650519,
+      "techo": 2180.7933255793696,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-29",
-      "piso": 640.4876676553736,
-      "techo": 2165.8729447330757,
+      "piso": 635.5674912673236,
+      "techo": 2182.0190662009036,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-04-30",
-      "piso": 640.1434045357556,
-      "techo": 2167.019236547166,
+      "piso": 635.2043436817916,
+      "techo": 2183.2454957644172,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-03",
-      "piso": 639.0820917045413,
-      "techo": 2170.5572535695596,
+      "piso": 634.0887599697217,
+      "techo": 2187.018001746492,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-04",
-      "piso": 638.7287119232269,
-      "techo": 2171.7378757554998,
+      "piso": 633.7173342923197,
+      "techo": 2188.2769517723614,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-05",
-      "piso": 638.375527542897,
-      "techo": 2172.919140112359,
+      "piso": 633.3461261823036,
+      "techo": 2189.5366265088487,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-06",
-      "piso": 638.0225384555047,
-      "techo": 2174.1010469894304,
+      "piso": 632.9751355122303,
+      "techo": 2190.7970263731313,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-07",
-      "piso": 637.669744553063,
-      "techo": 2175.283596736197,
+      "piso": 632.6043621547316,
+      "techo": 2192.058151782627,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-10",
-      "piso": 636.6125328764667,
-      "techo": 2178.835106692356,
+      "piso": 631.4933446851192,
+      "techo": 2195.845885460172,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-11",
-      "piso": 636.2605186351509,
-      "techo": 2180.020231416542,
+      "piso": 631.1234393057276,
+      "techo": 2197.1099172295026,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-12",
-      "piso": 635.9086990397456,
-      "techo": 2181.2060007606938,
+      "piso": 630.7537506031878,
+      "techo": 2198.374676634741,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-13",
-      "piso": 635.5570739826214,
-      "techo": 2182.392415075437,
+      "piso": 630.3842784505781,
+      "techo": 2199.640164094748,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-14",
-      "piso": 635.2056433562088,
-      "techo": 2183.5794747115874,
+      "piso": 630.0150227210519,
+      "techo": 2200.9063800286262,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-17",
-      "piso": 634.1525169864348,
-      "techo": 2187.1445290595075,
+      "piso": 628.9085528036185,
+      "techo": 2204.709402868134,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-18",
-      "piso": 633.8018630083599,
-      "techo": 2188.334173493267,
+      "piso": 628.540161499442,
+      "techo": 2205.9785368933494,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-19",
-      "piso": 633.4514029240393,
-      "techo": 2189.524465005379,
+      "piso": 628.1719859852278,
+      "techo": 2207.24840149157,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-20",
-      "piso": 633.1011366262596,
-      "techo": 2190.7154039478064,
+      "piso": 627.8040261345744,
+      "techo": 2208.5189970833476,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-21",
-      "piso": 632.751064007867,
-      "techo": 2191.906990672703,
+      "piso": 627.436281821154,
+      "techo": 2209.790324089477,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-24",
-      "piso": 631.7020071583584,
-      "techo": 2195.485641066624,
+      "piso": 626.3343408421231,
+      "techo": 2213.6086978055487,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-25",
-      "piso": 631.3527081871572,
-      "techo": 2196.679822446771,
+      "piso": 625.9674574158367,
+      "techo": 2214.8829546818715,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-26",
-      "piso": 631.0036023604607,
-      "techo": 2197.8746533730337,
+      "piso": 625.6007888962539,
+      "techo": 2216.1579450801523,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-27",
-      "piso": 630.6546895714699,
-      "techo": 2199.070134198716,
+      "piso": 625.2343351574901,
+      "techo": 2217.4336694226413,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-28",
-      "piso": 630.3059697134447,
-      "techo": 2200.266265277315,
+      "piso": 624.8680960737349,
+      "techo": 2218.7101281318305,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-05-31",
-      "piso": 629.260966658648,
-      "techo": 2203.858563568471,
+      "piso": 623.770665495519,
+      "techo": 2222.5439146881777,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-01",
-      "piso": 628.9100046639364,
-      "techo": 2205.068171473757,
+      "piso": 623.4142583252141,
+      "techo": 2223.793121720968,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-02",
-      "piso": 628.5592384136429,
-      "techo": 2206.2784432833923,
+      "piso": 623.0580547971739,
+      "techo": 2225.0430308853115,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-03",
-      "piso": 628.2086677985935,
-      "techo": 2207.489379361766,
+      "piso": 622.7020547950424,
+      "techo": 2226.2936425758494,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-04",
-      "piso": 627.8582927096754,
-      "techo": 2208.700980073469,
+      "piso": 622.3462582025298,
+      "techo": 2227.544957187445,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-07",
-      "piso": 626.8083395094914,
-      "techo": 2212.3397736574516,
+      "piso": 621.2800877208057,
+      "techo": 2231.3031225005393,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-08",
-      "piso": 626.458745435185,
-      "techo": 2213.554036552373,
+      "piso": 620.9251036052005,
+      "techo": 2232.5572527494373,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-09",
-      "piso": 626.1093463423573,
-      "techo": 2214.7689659065763,
+      "piso": 620.5703223187618,
+      "techo": 2233.8120878970403,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-10",
-      "piso": 625.7601421222597,
-      "techo": 2215.9845620858546,
+      "piso": 620.2157437455979,
+      "techo": 2235.0676283395446,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-11",
-      "piso": 625.4111326662046,
-      "techo": 2217.2008254562006,
+      "piso": 619.8613677698836,
+      "techo": 2236.32387447337,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-14",
-      "piso": 624.3652717963264,
-      "techo": 2220.853622376589,
+      "piso": 618.7994542701765,
+      "techo": 2240.096850990307,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-15",
-      "piso": 624.0170403107762,
-      "techo": 2222.0725581751553,
+      "piso": 618.4458875273297,
+      "techo": 2241.3559238580665,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-16",
-      "piso": 623.6690030467387,
-      "techo": 2223.29216299777,
+      "piso": 618.0925228037975,
+      "techo": 2242.6157044025886,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-17",
-      "piso": 623.3211598958893,
-      "techo": 2224.512437211633,
+      "piso": 617.739359984151,
+      "techo": 2243.8761930216306,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-18",
-      "piso": 622.973510749964,
-      "techo": 2225.7333811841454,
+      "piso": 617.3863989530273,
+      "techo": 2245.1373901131747,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-21",
-      "piso": 621.9317262599975,
-      "techo": 2229.4002353306214,
+      "piso": 616.3287254381534,
+      "techo": 2248.92523620599,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-22",
-      "piso": 621.584852052335,
-      "techo": 2230.6238620157824,
+      "piso": 615.9765704088101,
+      "techo": 2250.1892711718333,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-23",
-      "piso": 621.2381713091813,
-      "techo": 2231.8481602996276,
+      "piso": 615.6246165921631,
+      "techo": 2251.4540166034444,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-24",
-      "piso": 620.8916839226342,
-      "techo": 2233.07313055077,
+      "piso": 615.2728638732445,
+      "techo": 2252.7194729001494,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-25",
-      "piso": 620.5453897848515,
-      "techo": 2234.2987731380254,
+      "piso": 614.9213121371521,
+      "techo": 2253.985640461498,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-28",
-      "piso": 619.5076657865714,
-      "techo": 2237.9797386076584,
+      "piso": 613.8678616777931,
+      "techo": 2257.788414732276,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-29",
-      "piso": 619.1621435666281,
-      "techo": 2239.2080742315684,
+      "piso": 613.5171127252949,
+      "techo": 2259.057431352194,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-06-30",
-      "piso": 618.8168140571403,
-      "techo": 2240.437084038707,
+      "piso": 613.1665641820953,
+      "techo": 2260.3271612378767,
       "status": "PROYECTADO REM",
-      "source": "REM 2026-10"
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-01",
-      "piso": 618.492071049217,
-      "techo": 2241.5945981372383,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 612.8476149804654,
+      "techo": 2261.484843483067,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-02",
-      "piso": 618.1674984600975,
-      "techo": 2242.75271026144,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 612.5288316857834,
+      "techo": 2262.643118663742,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-05",
-      "piso": 617.1948023114713,
-      "techo": 2246.2306378785415,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 611.5734763806556,
+      "techo": 2266.121504856318,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-06",
-      "piso": 616.8709105037113,
-      "techo": 2247.3911451966987,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 611.2553558512203,
+      "techo": 2267.282154817353,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-07",
-      "piso": 616.5471886680618,
-      "techo": 2248.5522520869627,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 610.9374007976847,
+      "techo": 2268.443399233861,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-08",
-      "piso": 616.2236367153248,
-      "techo": 2249.7139588591,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 610.6196111339738,
+      "techo": 2269.6052384103073,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-09",
-      "piso": 615.900254556349,
-      "techo": 2250.8762658230376,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 610.301986774057,
+      "techo": 2270.767672651313,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-12",
-      "piso": 614.9311259511777,
-      "techo": 2254.366790967325,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 609.350104657439,
+      "techo": 2274.258548810238,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-13",
-      "piso": 614.6084220766695,
-      "techo": 2255.531501800937,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 609.0331406532898,
+      "techo": 2275.423366358813,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-14",
-      "piso": 614.2858875508676,
-      "techo": 2256.6968143783874,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 608.7163415234537,
+      "techo": 2276.588780497394,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-15",
-      "piso": 613.963522284901,
-      "techo": 2257.862729010565,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 608.3997071821684,
+      "techo": 2277.7547915315395,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-16",
-      "piso": 613.6413261899456,
-      "techo": 2259.0292460085197,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 608.0832375437163,
+      "techo": 2278.921399766964,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-19",
-      "piso": 612.6757520436023,
-      "techo": 2262.5324143099497,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 607.1348159888521,
+      "techo": 2282.4248107404087,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-20",
-      "piso": 612.3542317453805,
-      "techo": 2263.7013438847216,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 606.8190043054482,
+      "techo": 2283.59381084123,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-21",
-      "piso": 612.0328801747472,
-      "techo": 2264.87087738293,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 606.5033568969577,
+      "techo": 2284.763409674255,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-22",
-      "piso": 611.7116972431575,
-      "techo": 2266.0410151165897,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 606.1878736779304,
+      "techo": 2285.9336075461383,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-23",
-      "piso": 611.3906828621127,
-      "techo": 2267.211757397877,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 605.8725545629601,
+      "techo": 2287.104404763693,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-26",
-      "piso": 610.4286501379606,
-      "techo": 2270.727614651686,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 604.9275809889979,
+      "techo": 2290.6203955608667,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-27",
-      "piso": 610.1083090750398,
-      "techo": 2271.9007782484723,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 604.6129174370841,
+      "techo": 2291.7935932323753,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-28",
-      "piso": 609.7881361208676,
-      "techo": 2273.074547956188,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 604.2984175628633,
+      "techo": 2292.9673917859764,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-29",
-      "piso": 609.4681311872241,
-      "techo": 2274.248924087978,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 603.9840812811957,
+      "techo": 2294.1417915294264,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-07-30",
-      "piso": 609.1482941859352,
-      "techo": 2275.4239069571495,
-      "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "piso": 603.6699085069858,
+      "techo": 2295.31679277064,
+      "status": "PROYECTADO REM",
+      "source": "BCRA REM noviembre 2026 · IPC mensual"
     },
     {
       "date": "2027-08-02",
-      "piso": 608.1897898951518,
-      "techo": 2278.95249912445,
+      "piso": 602.6496468518201,
+      "techo": 2299.135667275059,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-03",
-      "piso": 607.8706237424677,
-      "techo": 2280.1299120794547,
+      "piso": 602.2968307718988,
+      "techo": 2300.458443690776,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-04",
-      "piso": 607.5516250819625,
-      "techo": 2281.307933340805,
+      "piso": 601.9442212451332,
+      "techo": 2301.7819811479017,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-05",
-      "piso": 607.2327938257393,
-      "techo": 2282.48656322278,
+      "piso": 601.5918181505983,
+      "techo": 2303.10628008429,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-06",
-      "piso": 606.9141298859479,
-      "techo": 2283.665802039822,
+      "piso": 601.2396213674402,
+      "techo": 2304.4313409380484,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-09",
-      "piso": 605.9591410873496,
-      "techo": 2287.2071752482043,
+      "piso": 600.1842676787479,
+      "techo": 2308.411099388391,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-10",
-      "piso": 605.6411455357013,
-      "techo": 2288.3888529531814,
+      "piso": 599.8328949339716,
+      "techo": 2309.739212297739,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-11",
-      "piso": 605.3233168619232,
-      "techo": 2289.5711411678726,
+      "piso": 599.4817278973627,
+      "techo": 2311.068089318774,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-12",
-      "piso": 605.005654978441,
-      "techo": 2290.7540402076957,
+      "piso": 599.130766448491,
+      "techo": 2312.397730891118,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-13",
-      "piso": 604.6881597977265,
-      "techo": 2291.937550388231,
+      "piso": 598.780010466997,
+      "techo": 2313.7281374546446,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-16",
-      "piso": 603.7366735975941,
-      "techo": 2295.491750932365,
+      "piso": 597.7289741242419,
+      "techo": 2317.723951494859,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-17",
-      "piso": 603.4198443535852,
-      "techo": 2296.677708834819,
+      "piso": 597.3790388100714,
+      "techo": 2319.057422426922,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-18",
-      "piso": 603.1031813753909,
-      "techo": 2297.8642794583366,
+      "piso": 597.0293083625368,
+      "techo": 2320.3916605533377,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-19",
-      "piso": 602.7866845757583,
-      "techo": 2299.0514631194774,
+      "piso": 596.6797826617006,
+      "techo": 2321.7266663155006,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-20",
-      "piso": 602.47035386748,
-      "techo": 2300.2392601349657,
+      "piso": 596.3304615876958,
+      "techo": 2323.06244015506,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-23",
-      "piso": 601.5223574193843,
-      "techo": 2303.8063344772067,
+      "piso": 595.2837249290491,
+      "techo": 2327.0743745584155,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-24",
-      "piso": 601.2066902053654,
-      "techo": 2304.9965880805958,
+      "piso": 594.9352211651002,
+      "techo": 2328.4132251291317,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-25",
-      "piso": 600.8911886473504,
-      "techo": 2306.1874566244073,
+      "piso": 594.5869214296984,
+      "techo": 2329.7528459893024,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-26",
-      "piso": 600.5758526584063,
-      "techo": 2307.378940426348,
+      "piso": 594.2388256033968,
+      "techo": 2331.0932375821035,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-27",
-      "piso": 600.2606821516457,
-      "techo": 2308.571039804289,
+      "piso": 593.8909335668186,
+      "techo": 2332.434400350965,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-30",
-      "piso": 599.3161626562741,
-      "techo": 2312.1510345752868,
+      "piso": 592.8484790027047,
+      "techo": 2336.462520152047,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-08-31",
-      "piso": 599.0016532102846,
-      "techo": 2313.3455994392243,
+      "piso": 592.5014009326492,
+      "techo": 2337.8067720645613,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-01",
-      "piso": 598.6768335076293,
-      "techo": 2314.580631504764,
+      "piso": 592.1429670586696,
+      "techo": 2339.1966448759126,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-02",
-      "piso": 598.3521899444532,
-      "techo": 2315.816322920209,
+      "piso": 591.7847500193537,
+      "techo": 2340.5873439944057,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-03",
-      "piso": 598.0277224252414,
-      "techo": 2317.052674037569,
+      "piso": 591.4267496835274,
+      "techo": 2341.9788699112964,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-06",
-      "piso": 597.0553751770199,
-      "techo": 2320.765689124045,
+      "piso": 590.3540475864338,
+      "techo": 2346.158413369299,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-07",
-      "piso": 596.7316108795519,
-      "techo": 2322.0046825729123,
+      "piso": 589.9969127544101,
+      "techo": 2347.553251398186,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-08",
-      "piso": 596.4080221492502,
-      "techo": 2323.24433748656,
+      "piso": 589.6399939711944,
+      "techo": 2348.948918686136,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-09",
-      "piso": 596.0846088909102,
-      "techo": 2324.4846542181263,
+      "piso": 589.2832911060877,
+      "techo": 2350.3454157261594,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-10",
-      "piso": 595.761371009379,
-      "techo": 2325.725633120937,
+      "piso": 588.9268040284705,
+      "techo": 2351.742743011561,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-13",
-      "piso": 594.7927086748829,
-      "techo": 2329.4525463929317,
+      "piso": 587.8586362155435,
+      "techo": 2355.9397112774745,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-14",
-      "piso": 594.4701713500893,
-      "techo": 2330.69617751776,
+      "piso": 587.5030109832666,
+      "techo": 2357.340364483298,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-15",
-      "piso": 594.1478089271135,
-      "techo": 2331.9404725832974,
+      "piso": 587.1476008865649,
+      "techo": 2358.7418504054226,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-16",
-      "piso": 593.8256213111116,
-      "techo": 2333.185431944003,
+      "piso": 586.792405795292,
+      "techo": 2360.1441695389153,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-17",
-      "piso": 593.5036084072913,
-      "techo": 2334.4310559545265,
+      "piso": 586.4374255793804,
+      "techo": 2361.547322379137,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-20",
-      "piso": 592.5386170217679,
-      "techo": 2338.171919434334,
+      "piso": 585.3737728843174,
+      "techo": 2365.7617880982,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-21",
-      "piso": 592.2173020197787,
-      "techo": 2339.420205594407,
+      "piso": 585.019650870748,
+      "techo": 2367.1682807248376,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-22",
-      "piso": 591.89616125678,
-      "techo": 2340.669158180385,
+      "piso": 584.6657430833812,
+      "techo": 2368.5756095394286,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-23",
-      "piso": 591.5751946382876,
-      "techo": 2341.918777548054,
+      "piso": 584.3120493926209,
+      "techo": 2369.983775039104,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-24",
-      "piso": 591.2544020698684,
-      "techo": 2343.1690640533916,
+      "piso": 583.9585696689493,
+      "techo": 2371.3927777212893,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-27",
-      "piso": 590.2930677214871,
-      "techo": 2346.9239299580295,
+      "piso": 582.8994130064633,
+      "techo": 2375.6248138416045,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-28",
-      "piso": 589.9729704100537,
-      "techo": 2348.1768885776073,
+      "piso": 582.5467878575347,
+      "techo": 2377.037170234008,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-29",
-      "piso": 589.6530466772956,
-      "techo": 2349.430516117589,
+      "piso": 582.1943760292801,
+      "techo": 2378.450366300491,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-09-30",
-      "piso": 589.3332964290867,
-      "techo": 2350.6848129350924,
+      "piso": 581.842177392651,
+      "techo": 2379.8644025402573,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-01",
-      "piso": 589.0240257968021,
-      "techo": 2351.8992861428255,
+      "piso": 581.5015428677112,
+      "techo": 2381.233625135119,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-04",
-      "piso": 588.0971873545222,
-      "techo": 2355.546471783263,
+      "piso": 580.4808353553722,
+      "techo": 2385.3460213143926,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-05",
-      "piso": 587.7885654081975,
-      "techo": 2356.7634567502855,
+      "piso": 580.1409978164814,
+      "techo": 2386.718397684013,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-06",
-      "piso": 587.4801054206575,
-      "techo": 2357.9810704683973,
+      "piso": 579.8013592325705,
+      "techo": 2388.0915636317,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-07",
-      "piso": 587.1718073069095,
-      "techo": 2359.1993132624407,
+      "piso": 579.4619194871627,
+      "techo": 2389.4655196117264,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-08",
-      "piso": 586.8636709820051,
-      "techo": 2360.4181854574254,
+      "piso": 579.12267846385,
+      "techo": 2390.840266078627,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-11",
-      "piso": 585.9402318915404,
-      "techo": 2364.078581700645,
+      "piso": 578.1061465634205,
+      "techo": 2394.9692529498398,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-12",
-      "piso": 585.6327418734198,
-      "techo": 2365.2999747528534,
+      "piso": 577.767699265767,
+      "techo": 2396.3471659148126,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-13",
-      "piso": 585.3254132200701,
-      "techo": 2366.521998833573,
+      "piso": 577.4294501091883,
+      "techo": 2397.725871643257,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-14",
-      "piso": 585.0182458468101,
-      "techo": 2367.7446542688226,
+      "piso": 577.0913989776847,
+      "techo": 2399.1053705912786,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-15",
-      "piso": 584.7112396690032,
-      "techo": 2368.9679413847894,
+      "piso": 576.7535457553238,
+      "techo": 2400.4856632152455,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-18",
-      "piso": 583.7911874626009,
-      "techo": 2372.6415960813924,
+      "piso": 575.741172384795,
+      "techo": 2404.631307710437,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-19",
-      "piso": 583.4848252211278,
-      "techo": 2373.867413185471,
+      "piso": 575.4041096410414,
+      "techo": 2406.0147796071187,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-20",
-      "piso": 583.1786237525905,
-      "techo": 2375.093863603732,
+      "piso": 575.0672442277875,
+      "techo": 2407.399047465528,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-21",
-      "piso": 582.8725829726183,
-      "techo": 2376.320947663375,
+      "piso": 574.7305760295077,
+      "techo": 2408.78411174361,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-22",
-      "piso": 582.5667027968849,
-      "techo": 2377.5486656917687,
+      "piso": 574.3941049307443,
+      "techo": 2410.1699728995745,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-25",
-      "piso": 581.6500250525196,
-      "techo": 2381.2356268656777,
+      "piso": 573.3858730779881,
+      "techo": 2414.3323422208077,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-26",
-      "piso": 581.3447864513643,
-      "techo": 2382.4658840461443,
+      "piso": 573.0501892240634,
+      "techo": 2415.7213954756676,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-27",
-      "piso": 581.03970803348,
-      "techo": 2383.6967768347436,
+      "piso": 572.7147018933791,
+      "techo": 2417.111247903413,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-28",
-      "piso": 580.7347897148057,
-      "techo": 2384.9283055598603,
+      "piso": 572.3794109708824,
+      "techo": 2418.501899963838,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-10-29",
-      "piso": 580.4300314113245,
-      "techo": 2386.160470550049,
+      "piso": 572.0443163415878,
+      "techo": 2419.893352116999,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-01",
-      "piso": 579.5065758776478,
-      "techo": 2389.901933236484,
+      "piso": 571.0290622227718,
+      "techo": 2424.1189893858163,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-02",
-      "piso": 579.1923277405107,
-      "techo": 2391.1778366387935,
+      "piso": 570.6836180455847,
+      "techo": 2425.5601765339966,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-03",
-      "piso": 578.8782500102262,
-      "techo": 2392.4544212110995,
+      "piso": 570.3383828449408,
+      "techo": 2427.0022204967163,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-04",
-      "piso": 578.5643425943882,
-      "techo": 2393.7316873170603,
+      "piso": 569.9933564944199,
+      "techo": 2428.4451217833694,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-05",
-      "piso": 578.2506054006404,
-      "techo": 2395.009635320528,
+      "piso": 569.6485388676779,
+      "techo": 2429.8888809036516,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-08",
-      "piso": 577.310414229128,
-      "techo": 2398.84757435741,
+      "piso": 568.6153370678325,
+      "techo": 2434.2253103677817,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-09",
-      "piso": 576.997357001181,
-      "techo": 2400.128253593314,
+      "piso": 568.2713530742949,
+      "techo": 2435.672505925606,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-10",
-      "piso": 576.6844695342941,
-      "techo": 2401.4096165489027,
+      "piso": 567.9275771739622,
+      "techo": 2437.1205618700897,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-11",
-      "piso": 576.3717517364113,
-      "techo": 2402.6916635891944,
+      "piso": 567.5840092409483,
+      "techo": 2438.5694787127495,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-12",
-      "piso": 576.0592035155264,
-      "techo": 2403.974395079403,
+      "piso": 567.2406491494432,
+      "techo": 2440.019256965407,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-15",
-      "piso": 575.1225753955463,
-      "techo": 2407.826699904601,
+      "piso": 566.2118146670242,
+      "techo": 2444.3737653061403,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-16",
-      "piso": 574.8107045635892,
-      "techo": 2409.112172850522,
+      "piso": 565.8692846849775,
+      "techo": 2445.826994323087,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-17",
-      "piso": 574.4990028493472,
-      "techo": 2410.3983320753573,
+      "piso": 565.526961916531,
+      "techo": 2447.2810873137055,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-18",
-      "piso": 574.1874701611131,
-      "techo": 2411.6851779454933,
+      "piso": 565.1848462363308,
+      "techo": 2448.7360447916444,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-19",
-      "piso": 573.8761064072293,
-      "techo": 2412.972710827511,
+      "piso": 564.8429375190989,
+      "techo": 2450.191867270859,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-22",
-      "piso": 572.9430278358508,
-      "techo": 2416.8394352136015,
+      "piso": 563.8184518935678,
+      "techo": 2454.5645298602917,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-23",
-      "piso": 572.6323389037874,
-      "techo": 2418.129719812873,
+      "piso": 563.4773697769429,
+      "techo": 2456.023817490273,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-24",
-      "piso": 572.3218184485321,
-      "techo": 2419.42069325987,
+      "piso": 563.1364939980316,
+      "techo": 2457.4839726958917,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-25",
-      "piso": 572.0114663787251,
-      "techo": 2420.7123559223487,
+      "piso": 562.7958244320099,
+      "techo": 2458.9449959929393,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-26",
-      "piso": 571.7012826030564,
-      "techo": 2422.0047081682633,
+      "piso": 562.4553609541292,
+      "techo": 2460.406887897513,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-29",
-      "piso": 570.771740128521,
-      "techo": 2425.8859060891,
+      "piso": 561.43520580298,
+      "techo": 2464.7977804219727,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-11-30",
-      "piso": 570.4622286172939,
-      "techo": 2427.18102035222,
+      "piso": 561.0955654316869,
+      "techo": 2466.263151923768,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-01",
-      "piso": 570.1628611537416,
-      "techo": 2428.4350150618957,
+      "piso": 560.7670768332268,
+      "techo": 2467.68208286323,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-02",
-      "piso": 569.8636507924017,
-      "techo": 2429.6896576436166,
+      "piso": 560.4387805456065,
+      "techo": 2469.1018301652966,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-03",
-      "piso": 569.5645974508301,
-      "techo": 2430.9449484321035,
+      "piso": 560.110676456239,
+      "techo": 2470.5223942996513,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-06",
-      "piso": 568.668378720932,
-      "techo": 2434.714713387965,
+      "piso": 559.1275162527754,
+      "techo": 2474.788992397329,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-07",
-      "piso": 568.3699526348566,
-      "techo": 2435.972600354185,
+      "piso": 558.80017983187,
+      "techo": 2476.2128285630733,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-08",
-      "piso": 568.0716831569772,
-      "techo": 2437.2311372033714,
+      "piso": 558.4730350472718,
+      "techo": 2477.637483913578,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-09",
-      "piso": 567.7735702051086,
-      "techo": 2438.490324271284,
+      "piso": 558.1460817867888,
+      "techo": 2479.0629589201494,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-10",
-      "piso": 567.4756136971092,
-      "techo": 2439.750161893856,
+      "piso": 557.8193199382952,
+      "techo": 2480.4892540543656,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-13",
-      "piso": 566.5826820155545,
-      "techo": 2443.5335814514633,
+      "piso": 556.8401817444719,
+      "techo": 2484.7730649427335,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-14",
-      "piso": 566.2853504624755,
-      "techo": 2444.796024655477,
+      "piso": 556.5141844239856,
+      "techo": 2486.2026453087374,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-15",
-      "piso": 565.9881749432029,
-      "techo": 2446.059120096422,
+      "piso": 556.1883779558416,
+      "techo": 2487.6330481643486,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-16",
-      "piso": 565.6911553758531,
-      "techo": 2447.3228681112732,
+      "piso": 555.862762228307,
+      "techo": 2489.0642739827754,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-17",
-      "piso": 565.3942916785855,
-      "techo": 2448.5872690371816,
+      "piso": 555.5373371297144,
+      "techo": 2490.4963232374985,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-20",
-      "piso": 564.5046349895151,
-      "techo": 2452.384392655361,
+      "piso": 554.562204491894,
+      "techo": 2494.797416358336,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-21",
-      "piso": 564.2083939550299,
-      "techo": 2453.651408600482,
+      "piso": 554.2375407937016,
+      "techo": 2496.2327640984986,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-22",
-      "piso": 563.9123083820681,
-      "techo": 2454.9190791450246,
+      "piso": 553.9130671670937,
+      "techo": 2497.668937646449,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-23",
-      "piso": 563.6163781890465,
-      "techo": 2456.1874046271855,
+      "piso": 553.5887835007945,
+      "techo": 2499.1059374773045,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-24",
-      "piso": 563.3206032944247,
-      "techo": 2457.456385385336,
+      "piso": 553.2646896835935,
+      "techo": 2500.5437640664554,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-27",
-      "piso": 562.4342095861965,
-      "techo": 2461.2672627020597,
+      "piso": 552.2935462154488,
+      "techo": 2504.862209141692,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-28",
-      "piso": 562.1390550706259,
-      "techo": 2462.5388679513785,
+      "piso": 551.9702106838354,
+      "techo": 2506.303347523404,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-29",
-      "piso": 561.8440554463947,
-      "techo": 2463.811130171167,
+      "piso": 551.6470644462427,
+      "techo": 2507.745315044471,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-30",
-      "piso": 561.549210632219,
-      "techo": 2465.084049700847,
+      "piso": 551.3241073918501,
+      "techo": 2509.1881121819265,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     },
     {
       "date": "2027-12-31",
-      "piso": 561.2545205468574,
-      "techo": 2466.3576268800152,
+      "piso": 551.0013394099021,
+      "techo": 2510.631739413079,
       "status": "PROYECTADO IMPLÍCITO",
-      "source": "Cálculo implícito 2026-10"
+      "source": "REM noviembre 2026 · inflación implícita"
     }
   ],
   "monthly_ceiling": [
@@ -3863,7 +3890,7 @@
       "official": false,
       "change_pct": null,
       "ipc_month": "2025-11",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": {
         "date": "2026-01-30",
@@ -3880,7 +3907,7 @@
       "official": false,
       "change_pct": 2.782821112044087,
       "ipc_month": "2025-12",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": {
         "date": "2026-02-27",
@@ -4018,102 +4045,102 @@
       "ipc_rate_pct": 1.9,
       "ipc_origin": "observado",
       "last_official_trading_day": null,
-      "rem_fx_mean": 1558.481827
+      "rem_fx_mean": null
     },
     {
       "month": "2026-12",
       "date": "2026-12-31",
-      "piso": 685.8680799999995,
-      "techo": 2024.9241600000012,
-      "status": "PROYECTADO REM",
+      "piso": 683.0743199999995,
+      "techo": 2032.8806400000058,
+      "status": "ESTIMADO TÉCNICO",
       "official": false,
-      "change_pct": 1.8000000000000682,
+      "change_pct": 2.2000000000002906,
       "ipc_month": "2026-10",
-      "ipc_rate_pct": 1.8,
-      "ipc_origin": "rem",
+      "ipc_rate_pct": 2.2,
+      "ipc_origin": "observado",
       "last_official_trading_day": null,
-      "rem_fx_mean": 1590
+      "rem_fx_mean": 1616
     },
     {
       "month": "2027-01",
       "date": "2027-01-31",
-      "piso": 674.2083226399998,
-      "techo": 2059.3478707200043,
+      "piso": 670.7789822399992,
+      "techo": 2069.4724915200068,
       "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.7000000000001458,
+      "change_pct": 1.800000000000046,
       "ipc_month": "2026-11",
-      "ipc_rate_pct": 1.7,
+      "ipc_rate_pct": 1.8,
       "ipc_origin": "rem",
       "last_official_trading_day": null,
-      "rem_fx_mean": 1618.832072
+      "rem_fx_mean": 1644.9
     },
     {
       "month": "2027-02",
       "date": "2027-02-28",
-      "piso": 661.8028895034232,
-      "techo": 2097.239871541248,
+      "piso": 658.0341815774398,
+      "techo": 2108.7924688588837,
       "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.8399999999997751,
+      "change_pct": 1.8999999999998352,
       "ipc_month": "2026-12",
-      "ipc_rate_pct": 1.84,
+      "ipc_rate_pct": 1.9,
       "ipc_origin": "rem",
       "last_official_trading_day": null,
-      "rem_fx_mean": 1649.178804
+      "rem_fx_mean": 1674.3
     },
     {
       "month": "2027-03",
       "date": "2027-03-31",
-      "piso": 650.5522403818654,
-      "techo": 2132.8929493574524,
+      "piso": 646.1895663090456,
+      "techo": 2146.750733298345,
       "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.700000000000168,
+      "change_pct": 1.8000000000000682,
       "ipc_month": "2027-01",
-      "ipc_rate_pct": 1.7,
+      "ipc_rate_pct": 1.8,
       "ipc_origin": "rem",
       "last_official_trading_day": null,
-      "rem_fx_mean": 1676.892248
+      "rem_fx_mean": 1701.5
     },
     {
       "month": "2027-04",
       "date": "2027-04-30",
-      "piso": 640.1434045357556,
-      "techo": 2167.019236547166,
+      "piso": 635.2043436817916,
+      "techo": 2183.2454957644172,
       "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.599999999999735,
+      "change_pct": 1.7000000000000126,
       "ipc_month": "2027-02",
-      "ipc_rate_pct": 1.6,
+      "ipc_rate_pct": 1.7,
       "ipc_origin": "rem",
       "last_official_trading_day": null,
-      "rem_fx_mean": 1701.541777
+      "rem_fx_mean": 1729.8
     },
     {
       "month": "2027-05",
       "date": "2027-05-31",
-      "piso": 629.260966658648,
-      "techo": 2203.858563568471,
+      "piso": 623.770665495519,
+      "techo": 2222.5439146881777,
       "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.7000000000001236,
+      "change_pct": 1.800000000000046,
       "ipc_month": "2027-03",
-      "ipc_rate_pct": 1.7,
+      "ipc_rate_pct": 1.8,
       "ipc_origin": "rem",
       "last_official_trading_day": null,
-      "rem_fx_mean": null
+      "rem_fx_mean": 1760.7
     },
     {
       "month": "2027-06",
       "date": "2027-06-30",
-      "piso": 618.8168140571403,
-      "techo": 2240.437084038707,
+      "piso": 613.1665641820953,
+      "techo": 2260.3271612378767,
       "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.6597489999997217,
+      "change_pct": 1.6999999999999904,
       "ipc_month": "2027-04",
-      "ipc_rate_pct": 1.659749,
+      "ipc_rate_pct": 1.7,
       "ipc_origin": "rem",
       "last_official_trading_day": null,
       "rem_fx_mean": null
@@ -4121,27 +4148,27 @@
     {
       "month": "2027-07",
       "date": "2027-07-31",
-      "piso": 608.8286250288735,
-      "techo": 2276.599496877171,
-      "status": "PROYECTADO IMPLÍCITO",
+      "piso": 603.3558991551826,
+      "techo": 2296.4923958176887,
+      "status": "PROYECTADO REM",
       "official": false,
-      "change_pct": 1.61407848031494,
+      "change_pct": 1.6000000000002679,
       "ipc_month": "2027-05",
-      "ipc_rate_pct": 1.6140784803148955,
-      "ipc_origin": "implicito",
+      "ipc_rate_pct": 1.6,
+      "ipc_origin": "rem",
       "last_official_trading_day": null,
       "rem_fx_mean": null
     },
     {
       "month": "2027-08",
       "date": "2027-08-31",
-      "piso": 599.0016532102846,
-      "techo": 2313.3455994392243,
+      "piso": 592.5014009326492,
+      "techo": 2337.8067720645613,
       "status": "PROYECTADO IMPLÍCITO",
       "official": false,
-      "change_pct": 1.6140784803149621,
+      "change_pct": 1.7990208163594756,
       "ipc_month": "2027-06",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": null,
       "rem_fx_mean": null
@@ -4149,13 +4176,13 @@
     {
       "month": "2027-09",
       "date": "2027-09-30",
-      "piso": 589.3332964290867,
-      "techo": 2350.6848129350924,
+      "piso": 581.842177392651,
+      "techo": 2379.8644025402573,
       "status": "PROYECTADO IMPLÍCITO",
       "official": false,
-      "change_pct": 1.6140784803152286,
+      "change_pct": 1.799020816359187,
       "ipc_month": "2027-07",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": null,
       "rem_fx_mean": null
@@ -4163,13 +4190,13 @@
     {
       "month": "2027-10",
       "date": "2027-10-31",
-      "piso": 579.820994514094,
-      "techo": 2388.6267106407076,
+      "piso": 571.3747155029993,
+      "techo": 2422.6786585430855,
       "status": "PROYECTADO IMPLÍCITO",
       "official": false,
-      "change_pct": 1.6140784803148733,
+      "change_pct": 1.7990208163594756,
       "ipc_month": "2027-08",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": null,
       "rem_fx_mean": null
@@ -4177,13 +4204,13 @@
     {
       "month": "2027-11",
       "date": "2027-11-30",
-      "piso": 570.4622286172939,
-      "techo": 2427.18102035222,
+      "piso": 561.0955654316869,
+      "techo": 2466.263151923768,
       "status": "PROYECTADO IMPLÍCITO",
       "official": false,
-      "change_pct": 1.6140784803151842,
+      "change_pct": 1.7990208163592314,
       "ipc_month": "2027-09",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": null,
       "rem_fx_mean": null
@@ -4191,13 +4218,13 @@
     {
       "month": "2027-12",
       "date": "2027-12-31",
-      "piso": 561.2545205468574,
-      "techo": 2466.3576268800152,
+      "piso": 551.0013394099021,
+      "techo": 2510.631739413079,
       "status": "PROYECTADO IMPLÍCITO",
       "official": false,
-      "change_pct": 1.6140784803150066,
+      "change_pct": 1.7990208163594312,
       "ipc_month": "2027-10",
-      "ipc_rate_pct": 1.6140784803148955,
+      "ipc_rate_pct": 1.7990208163591426,
       "ipc_origin": "implicito",
       "last_official_trading_day": null,
       "rem_fx_mean": null
@@ -4420,5 +4447,67 @@
       "ipc_month": "2027-10",
       "ipc_rate_pct": 1.274
     }
-  ]
+  ],
+  "fx_actual_a3500_monthly": {
+    "2026-01": {
+      "value": 1449.334662,
+      "n": 21,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-02": {
+      "value": 1409.6571,
+      "n": 18,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-03": {
+      "value": 1396.338715,
+      "n": 20,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-04": {
+      "value": 1381.45228,
+      "n": 20,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-05": {
+      "value": 1397.237237,
+      "n": 19,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-06": {
+      "value": 1450.272776,
+      "n": 21,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-07": {
+      "value": 1487.00381,
+      "n": 21,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-08": {
+      "value": 1499.962935,
+      "n": 20,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-09": {
+      "value": 1513.886973,
+      "n": 22,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-10": {
+      "value": 1525.019143,
+      "n": 21,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-11": {
+      "value": 1566.908241,
+      "n": 17,
+      "source": "BCRA A3500 promedio diario"
+    },
+    "2026-12": {
+      "value": 1618.687025,
+      "n": 4,
+      "source": "BCRA A3500 promedio diario"
+    }
+  }
 }
