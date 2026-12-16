@@ -195,10 +195,10 @@
     const skip=w<560?3:1;
     drawAxesCanvas(ctx,{w,h,pad,yMin,yMax,labels:labels.map((l,i)=>i%skip===0?l:''),yFmt:v=>'$'+Math.round(v).toLocaleString('es-AR')});
     /* Each segment and point has its own status: official months can follow technical month ends. */
-    const pts=rows.map(r=>Number.isFinite(r.techo)?[xy.x(rows.indexOf(r)),xy.y(r.techo)]:null);
+    const pts=rows.map((r,i)=>Number.isFinite(r.techo)?[xy.x(i),xy.y(r.techo)]:null);
     for(let i=1;i<rows.length;i++){
       if(!pts[i-1]||!pts[i])continue;
-      drawPolyline(ctx,[pts[i-1],pts[i]],C.techo,2.2,rows[i-1].official&&rows[i].official?[]:[6,4]);
+      line(ctx,[pts[i-1],pts[i]],C.techo,2.2,rows[i-1].official&&rows[i].official?[]:[6,4]);
     }
     rows.forEach((r,i)=>{
       if(!pts[i])return;

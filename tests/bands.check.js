@@ -10,8 +10,7 @@ const currentH=sb.window.BANDS_HISTORY,currentREM=sb.window.REM_HISTORY;
 // Reproduce the pre-update model with the original information cutoff;
 // current regression tests below exercise the full official series and observed IPC.
 const H={...currentH,meta:{...currentH.meta,lastDate:'2026-11-30'},rows:currentH.rows.filter(x=>x[0]<='2026-11-30')};
-const REM={...currentREM,actualIpc:{...currentREM.actualIpc}};
-delete REM.actualIpc['2026-11'];
+const REM={...currentREM,actualIpc:Object.fromEntries(Object.entries(currentREM.actualIpc).filter(([m])=>m<='2026-10'))};
 const near=(a,b,tol,label)=>{assert.ok(Math.abs(a-b)<=tol,`${label}: ${a} vs ${b} (tol ${tol})`);return `${label}: ${a.toFixed(4)} ✓`};
 const out=[];
 const m=create({rows:H.rows,rem:REM,vintage:'2026-10'});
@@ -170,3 +169,4 @@ out.push('Feed: esquema, percentiles, A3500, metadatos e idempotencia ✓');
 
 console.log(out.join('\n'));
 console.log('\nOK · bands.check.js · '+KINDS.length+' clasificaciones · '+currentH.rows.length+' filas oficiales');
+require("./bands-ui.check.js");
