@@ -1,7 +1,7 @@
 /* Bandas cambiarias BCRA — serie diaria OFICIAL (límite inferior y superior).
    Fuente: BCRA, archivo Excel «serie-completa-bandas-cambiarias» (hoja «Bandas de Flotacion Cambiaria»).
    Cada fila = [fecha ISO, banda inferior, banda superior] tal como la publica el BCRA (sin redondeos propios).
-   Estado de TODAS las filas: OFICIAL. Incluye fechas futuras ya publicadas por el BCRA (octubre y noviembre 2026).
+   Estado de TODAS las filas: OFICIAL. Incluye fechas futuras ya publicadas por el BCRA (diciembre 2026 y enero 2027).
    No agregar acá valores calculados: las estimaciones y proyecciones se generan en data/bands-model.js. */
 window.BANDS_HISTORY={
   meta:{
@@ -11,15 +11,15 @@ window.BANDS_HISTORY={
       name:'BCRA · serie-completa-bandas-cambiarias.xlsx',
       url:'https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/serie-completa-bandas-cambiarias.xlsx',
       page:'https://www.bcra.gob.ar/regimen-de-bandas-cambiarias/',
-      pageModified:'2026-10-13'
+      pageModified:'2026-12-15'
     },
-    retrievedAt:'2026-10-22',
+    retrievedAt:'2026-12-16',
     rule:'Desde el 1/1/2026 los límites se deslizan cada mes según el último dato de inflación mensual INDEC con rezago T-2 (texto del Excel y de la página BCRA).',
     firstDate:'2026-01-02',
-    lastDate:'2026-11-30',
+    lastDate:'2027-01-29',
     validation:{
-      reconciledAt:'2026-10-22',
-      method:'Verificación contra el Excel oficial: en las 219 transiciones diarias consecutivas, el modelo de bands-model.js reproduce cada valor con error menor a un centavo y medio (redondeo a 2 decimales del BCRA).',
+      reconciledAt:'2026-12-16',
+      method:'Enero–noviembre 2026: Excel oficial. Diciembre 2026 y enero 2027: tablas diarias del régimen BCRA (actualizaciones 12/11 y 15/12). Se preservan las diferencias con la regla teórica, especialmente en el piso.',
       checkScript:'tests/bands.check.js'
     }
   },
@@ -243,6 +243,46 @@ window.BANDS_HISTORY={
     ['2026-11-25',700.68,1982.89],
     ['2026-11-26',700.23,1984.13],
     ['2026-11-27',699.78,1985.38],
-    ['2026-11-30',698.44,1989.12]
+    ['2026-11-30',698.44,1989.12],
+    ['2026-12-01',697.94,1990.51],
+    ['2026-12-02',697.44,1991.91],
+    ['2026-12-03',696.94,1993.31],
+    ['2026-12-04',696.44,1994.71],
+    ['2026-12-09',693.94,2001.72],
+    ['2026-12-10',693.45,2003.13],
+    ['2026-12-11',692.95,2004.54],
+    ['2026-12-14',691.46,2008.76],
+    ['2026-12-15',690.96,2010.17],
+    ['2026-12-16',690.47,2011.58],
+    ['2026-12-17',689.97,2013.00],
+    ['2026-12-18',689.48,2014.41],
+    ['2026-12-21',687.99,2018.66],
+    ['2026-12-22',687.50,2020.08],
+    ['2026-12-23',687.51,2021.49],
+    ['2026-12-24',687.52,2022.91],
+    ['2026-12-28',687.53,2028.60],
+    ['2026-12-29',687.54,2030.03],
+    ['2026-12-30',687.55,2031.45],
+    ['2026-12-31',687.56,2032.88],
+    ['2027-01-04',681.74,2036.79],
+    ['2027-01-05',681.41,2037.77],
+    ['2027-01-06',681.08,2038.74],
+    ['2027-01-07',680.75,2039.72],
+    ['2027-01-08',680.41,2040.70],
+    ['2027-01-11',679.42,2043.65],
+    ['2027-01-12',679.09,2044.63],
+    ['2027-01-13',678.76,2045.61],
+    ['2027-01-14',678.43,2046.59],
+    ['2027-01-15',678.10,2047.58],
+    ['2027-01-18',677.11,2050.53],
+    ['2027-01-19',676.78,2051.51],
+    ['2027-01-20',676.45,2052.50],
+    ['2027-01-21',676.12,2053.49],
+    ['2027-01-22',675.79,2054.47],
+    ['2027-01-25',674.80,2057.43],
+    ['2027-01-26',674.47,2058.42],
+    ['2027-01-27',674.14,2059.41],
+    ['2027-01-28',673.81,2060.40],
+    ['2027-01-29',673.48,2061.39]
   ]
 };

@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'data/rem-history.js'
+      - 'data/a3500-monthly.csv'
+      - 'tests/bands.check.js'
       - 'data/bands-history.js'
       - 'data/bands-model.js'
       - 'scripts/bands-feed-core.js'

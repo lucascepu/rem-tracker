@@ -7,7 +7,7 @@
        banda superior(d) = banda superior(d-1) × (1 + IPC_T-2 del mes de d)^(1 / días del mes de d)
        banda inferior(d) = banda inferior(d-1) × (1 − IPC_T-2 del mes de d)^(1 / días del mes de d)
      El factor de un día depende del mes al que pertenece ese día; en el cambio de mes no hay saltos.
-     Por eso el valor al último día calendario de un mes = valor al último día del mes anterior × (1 + IPC_T-2).
+     La regla es una estimación: si hay un valor BCRA publicado, prevalece incluso cuando difiere del cálculo.
    - Los datos oficiales no se redondean ni se modifican: las proyecciones parten del último valor oficial publicado
      y los cálculos intermedios conservan toda la precisión; solo se redondea al mostrar.
 
@@ -112,8 +112,10 @@
       if(date<lastOff){
         /* hueco dentro del período oficial: regla vigente con IPC observado; si falta IPC (ene/feb), interpolación geométrica */
         const w=walk(prev,date,'rem');
-        if(w&&w.rank===0)return{date,techo:w.techo,piso:w.piso,status:KINDS[0],official:false,anchorDate:prev.date};
-        const nx=nextOfficial(date),f=(toDays(date)-toDays(prev.date))/(toDays(nx.date)-toDays(prev.date));
+        const nx=nextOfficial(date),check=walk(prev,nx.date,'rem');
+        // Conservar continuidad cuando los extremos publicados no siguen la regla teórica.
+        if(w&&w.rank===0&&check&&Math.abs(check.techo-nx.techo)<=0.0125&&Math.abs(check.piso-nx.piso)<=0.0125)return{date,techo:w.techo,piso:w.piso,status:KINDS[0],official:false,anchorDate:prev.date};
+        const f=(toDays(date)-toDays(prev.date))/(toDays(nx.date)-toDays(prev.date));
         return{date,techo:prev.techo*Math.pow(nx.techo/prev.techo,f),piso:prev.piso*Math.pow(nx.piso/prev.piso,f),status:KINDS[0],official:false,anchorDate:prev.date};
       }
       const w=walk(prev,date,scenario);
@@ -145,12 +147,13 @@
         const end=endOfMonth(ym),v=valueAt(end,scenario);
         if(!v){out.push({ym,endDate:end,techo:null});continue}
         const rf=rateFor(ym,scenario);
-        const lastRueda=v.official?null:(prevOfficial(end)&&prevOfficial(end).date<=end&&end<=lastOff?prevOfficial(end):null);
+        const last=prevOfficial(end);
+        const lastRueda=!v.official&&last&&monthOf(last.date)===ym?last:null;
         out.push({
           ym,endDate:end,techo:v.techo,piso:v.piso,status:v.status,official:v.official,
           varPct:prev!=null?(v.techo/prev-1)*100:null,
           rate:rf?rf.rate:null,ipcRef:rf?rf.ref:addMonths(ym,-2),ipcKind:rf?rf.kind:null,
-          lastRueda:lastRueda?{date:lastRueda.date,techo:lastRueda.techo}:null
+          lastRueda:lastRueda?{date:lastRueda.date,techo:lastRueda.techo,piso:lastRueda.piso}:null
         });
         prev=v.techo;
       }
@@ -159,16 +162,17 @@
 
     /* Conciliación contra el Excel oficial: cada fila oficial se compara con la predicha desde la fila anterior */
     function reconcile(){
-      let checked=0,skipped=0,maxT=0,maxP=0,worst=null;
+      let checked=0,skipped=0,maxT=0,maxP=0,worst=null;const deviations=[];
       for(let i=1;i<rows.length;i++){
         const w=walk(rows[i-1],rows[i].date,'rem');
         if(!w||w.rank!==0){skipped++;continue}
         checked++;
         const et=Math.abs(w.techo-rows[i].techo),ep=Math.abs(w.piso-rows[i].piso);
+        if(et>0.0125||ep>0.0125)deviations.push({date:rows[i].date,techoError:et,pisoError:ep});
         if(et>maxT){maxT=et;worst=rows[i].date}
         if(ep>maxP)maxP=ep;
       }
-      return{checked,skipped,maxErrTecho:maxT,maxErrPiso:maxP,worstDate:worst,tolerance:0.0125};
+      return{checked,skipped,maxErrTecho:maxT,maxErrPiso:maxP,worstDate:worst,tolerance:0.0125,deviations};
     }
 
     return{rows,byDate,firstOfficial:firstOff,lastOfficial:lastOff,vintageKey:vKey,vintage,implied,

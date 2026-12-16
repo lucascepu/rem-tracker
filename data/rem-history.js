@@ -186,11 +186,97 @@ window.REM_HISTORY = {
       }
     }
   },
+  // Percentiles ya publicados en el feed, conservados sin modificar los relevamientos históricos.
+  fxPercentilesByVintage: {
+    "2026-11": {
+      "monthly_fx_percentiles": {
+        "2026-12": {
+          "p10": 1594,
+          "p25": 1608,
+          "median": 1616,
+          "p75": 1626,
+          "p90": 1637,
+          "participants": 45
+        },
+        "2027-01": {
+          "p10": 1617,
+          "p25": 1630,
+          "median": 1645,
+          "p75": 1661,
+          "p90": 1671,
+          "participants": 45
+        },
+        "2027-02": {
+          "p10": 1641,
+          "p25": 1659,
+          "median": 1674,
+          "p75": 1688,
+          "p90": 1707,
+          "participants": 45
+        },
+        "2027-03": {
+          "p10": 1666,
+          "p25": 1685,
+          "median": 1701,
+          "p75": 1720,
+          "p90": 1744,
+          "participants": 45
+        },
+        "2027-04": {
+          "p10": 1684,
+          "p25": 1712,
+          "median": 1730,
+          "p75": 1751,
+          "p90": 1784,
+          "participants": 45
+        },
+        "2027-05": {
+          "p10": 1699,
+          "p25": 1730,
+          "median": 1761,
+          "p75": 1788,
+          "p90": 1811,
+          "participants": 44
+        },
+        "2027-11": {
+          "p10": 1804,
+          "p25": 1938,
+          "median": 2008,
+          "p75": 2119,
+          "p90": 2164,
+          "participants": 41
+        },
+        "2027-12": {
+          "p10": 1904,
+          "p25": 1978,
+          "median": 2028,
+          "p75": 2126,
+          "p90": 2242,
+          "participants": 44
+        }
+      },
+      "percentiles_source": {
+        "title": "BCRA REM noviembre 2026, Cuadro 10.4, p. 16",
+        "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-2026-11.pdf#page=16",
+        "precision": "official_pdf_rounded",
+        "scope": "dic-26 a may-27; nov-27 y dic-27 separados"
+      }
+    }
+  },
   actualIpc: {
     '2026-01': 2.9,'2026-02': 2.9,'2026-03': 3.4,'2026-04': 2.6,
-    '2026-05': 2.1,'2026-06': 1.9,'2026-07': 2.1,'2026-08': 1.7,'2026-09': 1.9,'2026-10': 2.2
+    '2026-05': 2.1,'2026-06': 1.9,'2026-07': 2.1,'2026-08': 1.7,'2026-09': 1.9,'2026-10': 2.2,'2026-11': 1.5
   },
   actualIpcSources: {
+    '2026-11': {
+      institution:'INDEC',period:'2026-11',published:'2026-12-15',
+      title:'Índice de precios al consumidor (IPC). Noviembre de 2026',
+      url:'https://www.indec.gob.ar/uploads/informesdeprensa/ipc_12_26B18011914A.pdf',
+      sourcePage:'https://www.indec.gob.ar/Nivel4/Tema/3/5/31',
+      coverage:'Total nacional',monthly:1.5,yearToDate:28.3,yearOverYear:31.9,
+      coreMonthly:1.4,regulatedMonthly:2.6,seasonalMonthly:-0.4,
+      dataSource:'INDEC, resumen ejecutivo, página 3 del PDF',status:'official'
+    },
     '2026-10': {
       institution:'INDEC',period:'2026-10',published:'2026-11-12',
       title:'Índice de precios al consumidor (IPC). Octubre de 2026',

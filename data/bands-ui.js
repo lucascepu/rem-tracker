@@ -124,7 +124,7 @@
       ['Piso · '+fd(ref),v?money(v.piso):'—',v?badge(v.status)+(v.official?'BCRA':'calculado con la regla vigente'):''],
       ['SIOPEL observado',money(sp),Number.isFinite(sp)?'cierre '+fd(ref)+' · seguimiento-fx':'sin datos de seguimiento-fx'],
       ['Distancia al techo',sMoney(dist),Number.isFinite(distPct)?nf(distPct,2)+'% sobre el SIOPEL (cuánto debería subir para tocar el techo)':'—'],
-      ['Techo proyectado · dic-26',dec?money(dec.techo):'—',dec?badge(dec.status)+'cierre 31/12/2026 · IPC '+fm(dec.ipcRef)+' '+nf(dec.rate,2)+'%':'']
+      ['Techo cierre · dic-26',dec?money(dec.techo):'—',dec?badge(dec.status)+'cierre 31/12/2026 · IPC '+fm(dec.ipcRef)+' '+nf(dec.rate,2)+'%':'']
     ];
     $('bnd-kpis').innerHTML=cards.map(c=>`<div class="bnd-kpi"><div class="bnd-kl">${c[0]}</div><div class="bnd-kv">${c[1]}</div><div class="bnd-ks">${c[2]}</div></div>`).join('');
   }
@@ -179,7 +179,7 @@
     proj.forEach((r,i)=>{if(i>0&&i%4===0){addHit(canvas,X(r.date),Y(r.techo),`Techo ${r.status} ${fd(r.date)}: ${money(r.techo)}`,C.techo);addHit(canvas,X(r.date),Y(r.piso),`Piso ${r.status} ${fd(r.date)}: ${money(r.piso)}`,C.piso)}});
     sio.forEach(z=>addHit(canvas,X(z[0]),Y(z[1]),`SIOPEL ${fd(z[0])}: ${money(z[1])}`,C.siopel));
     legend($('bnd-daily-leg'),[['Techo oficial BCRA',C.techo],['Piso oficial BCRA',C.piso],['SIOPEL',C.siopel],['Techo proyectado',C.techo,true],['Piso proyectado',C.piso,true]]);
-    $('bnd-daily-sub').textContent='continuo = oficial (Excel BCRA, incluye fechas ya publicadas hasta '+fd(m.lastOfficial)+') · discontinuo = proyectado ('+(scenario==='rem'?'escenario base REM':'escenario original')+')';
+    $('bnd-daily-sub').textContent='continuo = oficial (BCRA, incluye fechas ya publicadas hasta '+fd(m.lastOfficial)+') · discontinuo = calculado ('+(scenario==='rem'?'escenario base REM':'escenario original')+')';
   }
 
   function renderMonthly(m){
@@ -194,11 +194,19 @@
     const [yMin,yMax]=niceRange(vals,.06),pad={l:54,r:14,t:14,b:30},xy=xyFactory(w,h,pad,labels,yMin,yMax);
     const skip=w<560?3:1;
     drawAxesCanvas(ctx,{w,h,pad,yMin,yMax,labels:labels.map((l,i)=>i%skip===0?l:''),yFmt:v=>'$'+Math.round(v).toLocaleString('es-AR')});
-    /* techo: continuo mientras es oficial, discontinuo desde el primer mes no oficial */
-    const firstNon=rows.findIndex(r=>!r.official),cut=firstNon<0?rows.length:firstNon;
-    const pts=rows.map((r,i)=>[xy.x(i),xy.y(r.techo)]);
-    drawPolyline(ctx,pts.slice(0,Math.max(cut,1)),C.techo,2.4);
-    if(cut<rows.length)drawPolyline(ctx,pts.slice(Math.max(cut-1,0)),C.techo,2.2,[6,4]);
+    /* Each segment and point has its own status: official months can follow technical month ends. */
+    const pts=rows.map(r=>Number.isFinite(r.techo)?[xy.x(rows.indexOf(r)),xy.y(r.techo)]:null);
+    for(let i=1;i<rows.length;i++){
+      if(!pts[i-1]||!pts[i])continue;
+      drawPolyline(ctx,[pts[i-1],pts[i]],C.techo,2.2,rows[i-1].official&&rows[i].official?[]:[6,4]);
+    }
+    rows.forEach((r,i)=>{
+      if(!pts[i])return;
+      ctx.save();ctx.beginPath();ctx.arc(pts[i][0],pts[i][1],3,0,Math.PI*2);
+      ctx.strokeStyle=C.techo;ctx.fillStyle=C.techo;
+      if(r.official)ctx.fill();else ctx.stroke();
+      ctx.restore();
+    });
     drawPolyline(ctx,sioM.map((v,i)=>v==null?null:[xy.x(i),xy.y(v)]),C.siopel,2.2);
     drawPolyline(ctx,remM.map((v,i)=>v==null?null:[xy.x(i),xy.y(v)]),C.rem,2,[3,4]);
     rows.forEach((r,i)=>{
@@ -206,7 +214,7 @@
       if(remM[i]!=null)addHit(canvas,xy.x(i),xy.y(remM[i]),`TC REM ${fm(r.ym)} (prom. mensual): ${money(remM[i])}`,C.rem);
       if(sioM[i]!=null)addHit(canvas,xy.x(i),xy.y(sioM[i]),`SIOPEL ${fm(r.ym)} (prom. mensual): ${money(sioM[i])}`,C.siopel);
     });
-    legend($('bnd-month-leg'),[['Techo al cierre (oficial)',C.techo],['Techo al cierre (estimado / proyectado)',C.techo,true],['TC REM · promedio mensual',C.rem,true],['SIOPEL · promedio de meses cerrados',C.siopel]]);
+    legend($('bnd-month-leg'),[['Techo oficial · punto lleno',C.techo],['Techo calculado · punto hueco',C.techo,true],['TC REM · promedio mensual',C.rem,true],['SIOPEL · promedio de meses cerrados',C.siopel]]);
   }
 
   /* ---------- tablas ---------- */
@@ -216,7 +224,7 @@
     const rem=(m.vintage&&m.vintage.tcPath)||{},rows=m.monthly(scenario,TABLE_FROM,TABLE_TO);
     $('bnd-tbody').innerHTML=rows.map(r=>{
       const t=rem[r.ym],dif=Number.isFinite(t)?r.techo-t:NaN,difP=Number.isFinite(t)?(r.techo/t-1)*100:NaN;
-      const note=r.lastRueda?`<span class="bnd-sub">última rueda oficial ${fd(r.lastRueda.date)}: ${money(r.lastRueda.techo)}</span>`:'';
+      const note=r.lastRueda?`<span class="bnd-sub">última rueda oficial ${fd(r.lastRueda.date)}: techo ${money(r.lastRueda.techo)} · piso ${money(r.lastRueda.piso)}</span>`:'';
       return `<tr><td class="hi">${fm(r.ym)}<span class="bnd-sub">cierre ${fd(r.endDate)}</span></td>
         <td class="hi">${money(r.techo)}${note}</td><td>${signed(r.varPct,2,'%')}</td><td>${ipcText(r)}</td><td>${fm(r.ipcRef)}</td>
         <td>${Number.isFinite(t)?money(t):'<span class="nd">sin dato REM</span>'}</td><td>${sMoney(dif)}</td><td>${signed(difP,2,'%')}</td><td>${badge(r.status)}</td></tr>`}).join('');
@@ -235,16 +243,16 @@
     const impTxt=imp?`${nf(imp.rate,4)} % mensual (${imp.months.map(fm).join(', ')})`:'no disponible';
     const wrap=panel.querySelector('.bnd-det');
     wrap.innerHTML=`<details><summary>Metodología, fuentes y supuestos</summary>
-      <h4>Algoritmo (verificado contra el Excel del BCRA)</h4>
+      <h4>Algoritmo y conciliación con BCRA</h4>
       <ul>
         <li>La banda del mes <em>M</em> se desliza con el IPC mensual INDEC de <em>M−2</em> (octubre usa agosto; noviembre, septiembre; diciembre, octubre…).</li>
-        <li>Se capitaliza por <strong>día calendario</strong> (incluye fines de semana y feriados): <code>techo(d) = techo(d−1) × (1 + IPC)^(1/días del mes)</code>; <code>piso(d) = piso(d−1) × (1 − IPC)^(1/días del mes)</code>. Por eso el techo al último día de un mes es el del mes anterior × (1 + IPC T−2), sin saltos en el cambio de mes.</li>
-        <li>Conciliación: el modelo reproduce las ${m.reconcile().checked} transiciones diarias del Excel oficial con IPC T−2 observado (error máximo de techo ${nf(m.reconcile().maxErrTecho,4)} $ y de piso ${nf(m.reconcile().maxErrPiso,4)} $, por el redondeo a 2 decimales de la publicación). Enero y febrero no se concilian porque dependen del IPC de nov/dic-25, que no está cargado.</li>
+        <li>Se capitaliza por <strong>día calendario</strong> (incluye fines de semana y feriados): <code>techo(d) = techo(d−1) × (1 + IPC)^(1/días del mes)</code>; <code>piso(d) = piso(d−1) × (1 − IPC)^(1/días del mes)</code>. La regla se aplica solo a estimaciones y proyecciones; en fechas publicadas prevalece BCRA. Los huecos entre datos oficiales con desvíos de la regla se interpolan geométricamente entre ambos extremos.</li>
+        <li>Conciliación: ${m.reconcile().checked} transiciones con IPC observado; ${m.reconcile().deviations.length} diferencias superiores a la tolerancia de redondeo (máximo techo ${nf(m.reconcile().maxErrTecho,4)} $ y piso ${nf(m.reconcile().maxErrPiso,4)} $). Se conservan los valores oficiales aunque difieran de la regla teórica. Enero y febrero de 2026 no se concilian porque dependen del IPC nov/dic-25, no cargado.</li>
         <li>Los datos oficiales no se redondean ni se modifican; las proyecciones parten del último valor oficial publicado (${fdl(m.lastOfficial)}) y solo se redondea al mostrar.</li>
       </ul>
       <h4>Estados de los datos</h4>
       <ul>
-        <li>${badge('OFICIAL')} fila del Excel del BCRA (incluye fechas futuras ya publicadas).</li>
+        <li>${badge('OFICIAL')} fila publicada por el BCRA (incluye fechas futuras ya publicadas).</li>
         <li>${badge('ESTIMADO TÉCNICO')} fecha sin fila oficial calculada con la regla vigente (por ejemplo, un sábado o fin de mes posterior a la última rueda). No es dato oficial.</li>
         <li>${badge('PROYECTADO REM')} usa las medianas mensuales de inflación del ${v?v.label:'REM'}.</li>
         <li>${badge('PROYECTADO IMPLÍCITO')} usa una tasa mensual derivada de la expectativa de inflación interanual a 12 meses; <strong>no es un pronóstico mensual publicado</strong>.</li>

@@ -6,7 +6,12 @@ const root=path.join(__dirname,'..');
 const sb={window:{}};vm.createContext(sb);
 ['data/rem-history.js','data/bands-history.js'].forEach(f=>vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),sb,{filename:f}));
 const {create,impliedRate,KINDS}=require(path.join(root,'data/bands-model.js'));
-const H=sb.window.BANDS_HISTORY,REM=sb.window.REM_HISTORY;
+const currentH=sb.window.BANDS_HISTORY,currentREM=sb.window.REM_HISTORY;
+// Reproduce the pre-update model with the original information cutoff;
+// current regression tests below exercise the full official series and observed IPC.
+const H={...currentH,meta:{...currentH.meta,lastDate:'2026-11-30'},rows:currentH.rows.filter(x=>x[0]<='2026-11-30')};
+const REM={...currentREM,actualIpc:{...currentREM.actualIpc}};
+delete REM.actualIpc['2026-11'];
 const near=(a,b,tol,label)=>{assert.ok(Math.abs(a-b)<=tol,`${label}: ${a} vs ${b} (tol ${tol})`);return `${label}: ${a.toFixed(4)} ✓`};
 const out=[];
 const m=create({rows:H.rows,rem:REM,vintage:'2026-10'});
@@ -87,5 +92,81 @@ assert.equal(novMonths['2027-02'].rate,1.9);
 assert.equal(novMonths['2026-12'].rate,2.2);
 out.push('REM noviembre: sendero y ancla observado controlados ✓');
 
+/* 10) Published BCRA rows, official precedence and T-2 after the update. */
+const cutoff='2027-01-29';
+const cutoffRows=currentH.rows.filter(r=>r[0]<=cutoff);
+const cutoffREM={...currentREM,actualIpc:Object.fromEntries(Object.entries(currentREM.actualIpc).filter(([m])=>m<='2026-11'))};
+const full=create({rows:cutoffRows,rem:cutoffREM,vintage:'2026-11'});
+assert.equal(full.vintageKey,'2026-11');
+assert.equal(currentREM.actualIpc['2026-11'],1.5);
+assert.equal(currentREM.vintages['2026-11'].ipcPath['2026-11'],1.8);
+const decOfficial=currentH.rows.filter(r=>r[0].startsWith('2026-12'));
+const janOfficial=cutoffRows.filter(r=>r[0].startsWith('2027-01'));
+assert.equal(decOfficial.length,20);assert.equal(janOfficial.length,20);
+const digest=require('node:crypto').createHash('sha256').update(JSON.stringify([...decOfficial,...janOfficial])).digest('hex');
+assert.equal(digest,'5f2f452cc44c04c408a0cd60251a8c76b2c6acbd5e17d52985a9728b3f69cd43','40 published rows must match source exactly');
+assert.equal(full.lastOfficial,cutoff);
+assert.equal(currentH.rows.at(-1)[0],currentH.meta.lastDate);
+assert.equal(new Set(currentH.rows.map(r=>r[0])).size,currentH.rows.length);
+for(const [date,piso,techo] of cutoffRows){
+  const v=full.valueAt(date,'rem');
+  assert.equal(v.piso,piso);assert.equal(v.techo,techo);assert.equal(v.status,'OFICIAL');
+  assert.equal(full.valueAt(date,'original').piso,piso);
+  assert.ok(piso<techo);
+}
+assert.deepEqual([...decOfficial.at(-1)],['2026-12-31',687.56,2032.88]);
+assert.deepEqual([...janOfficial.at(-1)],['2027-01-29',673.48,2061.39]);
+const byNew=Object.fromEntries(full.monthly('rem','2026-12','2027-12').map(x=>[x.ym,x]));
+assert.equal(byNew['2026-12'].status,'OFICIAL');
+assert.equal(byNew['2026-12'].rate,2.2);
+assert.equal(byNew['2027-01'].status,'ESTIMADO TÉCNICO');
+assert.equal(byNew['2027-01'].ipcKind,'observado');
+assert.equal(byNew['2027-01'].rate,1.5);
+assert.equal(byNew['2027-01'].lastRueda.date,'2027-01-29');
+assert.equal(byNew['2027-01'].lastRueda.techo,2061.39);
+assert.equal(byNew['2027-01'].lastRueda.piso,673.48);
+out.push(near(byNew['2027-01'].techo,2061.39*Math.pow(1.015,2/31),1e-9,'techo técnico 31/01'));
+out.push(near(byNew['2027-01'].piso,673.48*Math.pow(.985,2/31),1e-9,'piso técnico 31/01'));
+assert.equal(byNew['2027-02'].rate,1.9);
+assert.equal(byNew['2027-02'].status,'PROYECTADO REM');
+out.push(near(byNew['2027-02'].techo,byNew['2027-01'].techo*1.019,1e-9,'techo febrero a partir del ancla oficial'));
+assert.equal(byNew['2027-08'].status,'PROYECTADO IMPLÍCITO');
+const reconciliation=full.reconcile();
+// Discrepancies in published values are explicitly documented, not "corrected".
+const publishedExceptions=['2026-12-23','2026-12-24','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-04'];
+assert.deepEqual(reconciliation.deviations.map(x=>x.date).filter(x=>x<='2027-01-29'),publishedExceptions);
+assert.ok(reconciliation.maxErrTecho<=reconciliation.tolerance);
+const projections=full.projection('rem','2027-12-31',{allDays:true});
+assert.equal(projections[0].date,'2027-01-29');
+for(let i=1;i<projections.length;i++){
+  const row=projections[i],prev=projections[i-1],ym=row.date.slice(0,7);
+  const rf=full.rateFor(ym,'rem'),days=full.helpers.dim(ym);
+  assert.ok(Math.abs(row.techo/prev.techo-Math.pow(1+rf.rate/100,1/days))<1e-12);
+  assert.ok(Math.abs(row.piso/prev.piso-Math.pow(1-rf.rate/100,1/days))<1e-12);
+}
+out.push('40 nuevas filas BCRA: sin solapamiento, valores oficiales prioritarios y T-2 correcto ✓');
+
+/* 11) Contract regression: build from sources, not the previous generated JSON. */
+const {buildFeed}=require('../scripts/bands-feed-core');
+const csv=fs.readFileSync(path.join(root,'data/a3500-monthly.csv'),'utf8');
+const feed=buildFeed(currentH,currentREM,require('../data/bands-model'),csv);
+assert.equal(feed.schema_version,'1.0.0');
+assert.equal(feed.assumptions.projected_after,currentH.meta.lastDate);
+assert.equal(feed.assumptions.projected_start,full.helpers.fromDays(full.helpers.toDays(currentH.meta.lastDate)+1));
+assert.equal(feed.counts.official_daily,currentH.rows.length);
+assert.equal(feed.counts.projected_daily,feed.projected_daily.length);
+assert.ok(feed.projected_daily.every(x=>x.date>currentH.meta.lastDate));
+assert.equal(feed.ipc_observed.find(x=>x.month==='2026-11').rate_pct,1.5);
+assert.equal(feed.rem_vintages.length,Object.keys(currentREM.vintages).length);
+const novFeed=feed.rem_vintages.find(x=>x.id==='2026-11');
+assert.equal(novFeed.monthly_ipc_path['2026-11'],1.8);
+assert.equal(Object.keys(novFeed.monthly_fx_percentiles).length,8);
+assert.equal(novFeed.monthly_fx_percentiles['2027-12'].p90,2242);
+assert.ok(novFeed.percentiles_source.url.includes('#page=16'));
+assert.equal(feed.fx_actual_a3500_monthly['2026-11'].value,1566.908241);
+assert.ok(feed.fx_actual_a3500_monthly['2026-12'].n>=4);
+assert.equal(JSON.stringify(feed),JSON.stringify(buildFeed(currentH,currentREM,require('../data/bands-model'),csv)));
+out.push('Feed: esquema, percentiles, A3500, metadatos e idempotencia ✓');
+
 console.log(out.join('\n'));
-console.log('\nOK · bands.check.js · '+KINDS.length+' clasificaciones · '+H.rows.length+' filas oficiales');
+console.log('\nOK · bands.check.js · '+KINDS.length+' clasificaciones · '+currentH.rows.length+' filas oficiales');

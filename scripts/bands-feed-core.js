@@ -4,7 +4,19 @@
  */
 (function(root){
   'use strict';
-  function buildFeed(H,REM,Model){
+  // The CSV is the same source used by Accuracy; preserve the existing public shape.
+  function parseA3500Monthly(csv){
+    const result={};
+    for(const line of csv.replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1)){
+      const [month,mean,count]=line.split(';');
+      if(!/^\d{4}-\d{2}$/.test(month)||month<'2026-01')continue;
+      const value=Number(mean.replace(/\./g,'').replace(',','.')),n=Number(count);
+      if(!mean.trim()||!Number.isFinite(value)||!Number.isInteger(n)||n<=0)throw Error('Invalid A3500 month '+month);
+      result[month]={value,n,source:'BCRA A3500 promedio diario'};
+    }
+    return result;
+  }
+  function buildFeed(H,REM,Model,a3500Csv){
     if(!H?.rows?.length||!REM?.vintages||!Model?.create)throw Error('Missing source data/model');
     const vintages=Object.entries(REM.vintages).filter(([,v])=>v.ipcPath).sort(([a],[b])=>a.localeCompare(b));
     const latest=vintages.filter(([,v])=>v.next12).at(-1)?.[0]||vintages.at(-1)?.[0];
@@ -15,7 +27,7 @@
     const entries=H.rows.map(([date,piso,techo])=>({date,piso,techo,status:'OFICIAL',source:'BCRA'}));
     const forward=model.projection('rem',end).slice(1).map(v=>({
       date:v.date,piso:fmt(v.piso),techo:fmt(v.techo),status:v.status,
-      source:v.status==='PROYECTADO REM'?'REM '+latest:'Cálculo implícito '+latest
+      source:v.status==='ESTIMADO TÉCNICO'?'Cálculo técnico · IPC INDEC':v.status==='PROYECTADO REM'?'REM '+latest:'Cálculo implícito '+latest
     }));
     const month=model.monthly('rem',from,to).map(v=>({
       month:v.ym,date:v.endDate,piso:fmt(v.piso),techo:fmt(v.techo),
@@ -37,7 +49,8 @@
       monthly_fx_mean_path:v.tcPath||{},
       forecast_12_month_inflation:v.next12?{
         horizon:v.next12.horizon,yoy_pct:v.next12.ipc_yoy
-      }:null
+      }:null,
+      ...(REM.fxPercentilesByVintage?.[id]||{})
     }));
     const sourceDocs={
       bcra_excel:H.meta.source.url,
@@ -61,7 +74,7 @@
         future_official_values_can_be_published:true,
         projected_after:model.lastOfficial,
         vintage_used:latest,
-        projected_start:'2026-12-01',
+        projected_start:model.helpers.fromDays(model.helpers.toDays(model.lastOfficial)+1),
         projection_end:end,
         missing_monthly_REM:'Use implied flat monthly rate from REM 12-month YoY; not an official individual monthly forecast',
         hypothetical_older_scenarios:'Original dashboard scenario is a sensitivity only, not REM official',
@@ -72,15 +85,16 @@
         rate_pct:model.implied.rate,months:model.implied.months,
         horizon:model.implied.horizon,yoy_pct:model.implied.yoy
       }:null,
-      counts:{official_daily:entries.length,projection_weekdays:forward.length,monthly:month.length},
+      counts:{official_daily:entries.length,projection_weekdays:forward.length,monthly:month.length,projected_daily:forward.length},
       ipc_observed:ipcHistory,
       rem_vintages:vintageRefs,
       official_daily:entries,
       projected_daily:forward,
       monthly_ceiling:month,
-      original_scenario_monthly:older
+      original_scenario_monthly:older,
+      fx_actual_a3500_monthly:parseA3500Monthly(a3500Csv)
     };
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={buildFeed};
+  if(typeof module!=='undefined'&&module.exports)module.exports={buildFeed,parseA3500Monthly};
   root.BandsFeedCore={buildFeed};
 })(typeof window!=='undefined'?window:globalThis);
