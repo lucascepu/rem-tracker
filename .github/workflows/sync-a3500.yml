@@ -1,0 +1,55 @@
+name: Sync official A3500 daily history
+on:
+  schedule:
+    - cron: '43 23 * * 1-5'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/a3500-*.csv'
+      - 'data/a3500-real.js'
+      - 'scripts/sync_a3500.py'
+      - 'tests/test_sync_a3500.py'
+      - '.github/workflows/sync-a3500.yml'
+  push:
+    branches: [fix/a3500-sync-2026-12]
+permissions:
+  contents: write
+concurrency:
+  group: bands-json-main
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify merge and no imputation
+        run: python -m unittest discover -s tests -p test_sync_a3500.py
+      - name: Reconcile with official BCRA (audit)
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+        run: python scripts/sync_a3500.py --dry-run
+      - name: Synchronize daily and monthly A3500
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python scripts/sync_a3500.py
+      - name: Validate and rebuild common feed
+        run: |
+          node --check data/a3500-real.js
+          node tests/bands.check.js
+          node scripts/build-bands-feed.js
+      - name: Check branch feed matches regenerated source
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+        run: git diff --exit-code -- data/bandas-bcra.json
+      - name: Commit only verified changes
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git add data/a3500-daily.csv data/a3500-monthly.csv data/bandas-bcra.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: sync official A3500 daily and monthly"
+          git push origin HEAD:main
