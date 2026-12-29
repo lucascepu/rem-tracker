@@ -26,3 +26,8 @@ jobs:
           NODE
       - name: Bandas cambiarias · conciliación y controles
         run: node tests/bands.check.js
+
+      - name: Macro Data · contrato y controles
+        run: |
+          node tests/macro-data.check.js
+          node tests/macro-ui.check.js

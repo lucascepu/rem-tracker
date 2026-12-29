@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {"id":"cer","name":"CER","source":"BCRA","status":"prepared","series":[{"id":"cer","name":"Coeficiente de Estabilización de Referencia","unit":"coeficiente","frequency":"daily","file":"cer.json","decimals":4}]},
+    {"id":"ipc","name":"Inflación (IPC)","source":"INDEC","status":"existing","series":[{"id":"ipc-mom","name":"IPC nacional · variación mensual","unit":"%","frequency":"monthly","file":null,"decimals":2}]},
+    {"id":"a3500","name":"Dólar A3500","source":"BCRA","status":"existing","series":[{"id":"a3500-daily","name":"Tipo de cambio de referencia diario","unit":"ARS/USD","frequency":"business_daily","file":null,"decimals":4},{"id":"a3500-monthly","name":"Promedio mensual A3500","unit":"ARS/USD","frequency":"monthly","file":null,"decimals":4}]},
+    {"id":"tamar","name":"TAMAR","source":"BCRA","status":"existing","series":[{"id":"tamar","name":"TAMAR · TNA","unit":"% TNA","frequency":"business_daily","file":null,"decimals":2}]},
+    {"id":"bands","name":"Bandas cambiarias","source":"BCRA","status":"existing","series":[{"id":"band-floor","name":"Piso de la banda","unit":"ARS/USD","frequency":"business_daily","file":null,"decimals":2},{"id":"band-ceiling","name":"Techo de la banda","unit":"ARS/USD","frequency":"business_daily","file":null,"decimals":2}]},
+    {"id":"uva","name":"UVA","source":"BCRA","status":"planned","series":[{"id":"uva","name":"Unidad de Valor Adquisitivo","unit":"ARS","frequency":"daily","file":null,"decimals":2}]},
+    {"id":"money","name":"Base monetaria y agregados","source":"BCRA","status":"planned","series":[{"id":"monetary-base","name":"Base monetaria","unit":"millones de ARS","frequency":"daily","file":null,"decimals":2}]},
+    {"id":"reserves","name":"Reservas internacionales","source":"BCRA","status":"planned","series":[{"id":"reserves","name":"Reservas internacionales brutas","unit":"millones de USD","frequency":"business_daily","file":null,"decimals":2}]},
+    {"id":"emae","name":"Actividad económica (EMAE)","source":"INDEC","status":"planned","series":[{"id":"emae","name":"EMAE · índice de nivel","unit":"índice","frequency":"monthly","file":null,"decimals":2}]},
+    {"id":"fiscal","name":"Resultado fiscal","source":"Ministerio de Economía","status":"planned","series":[{"id":"fiscal-primary","name":"Resultado primario","unit":"millones de ARS","frequency":"monthly","file":null,"decimals":2},{"id":"fiscal-financial","name":"Resultado financiero","unit":"millones de ARS","frequency":"monthly","file":null,"decimals":2}]}
+  ]
+}

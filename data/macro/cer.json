@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "cer",
+  "name": "Coeficiente de Estabilización de Referencia",
+  "unit": "coeficiente",
+  "frequency": "daily",
+  "source": {"name": "BCRA", "url": null},
+  "retrievedAt": null,
+  "records": []
+}
