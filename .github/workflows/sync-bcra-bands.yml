@@ -1,0 +1,43 @@
+name: Sync official BCRA bands
+on:
+  schedule:
+    - cron: '35 21 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bands-json-main
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and reconcile only official bands
+        run: node scripts/sync-bcra-bands.js
+      - name: Validate and rebuild feed
+        run: |
+          node tests/sync-bcra-bands.check.js
+          node tests/bands.check.js
+          node scripts/build-bands-feed.js
+          for file in data/*.js scripts/*.js tests/*.js; do node --check "$file"; done
+      - name: Publish validated changes without overwriting concurrent work
+        run: |
+          if git diff --quiet -- data/bands-history.js; then
+            echo "No official changes"
+            exit 0
+          fi
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          backup="backup/auto-bands-$(date -u +%Y-%m-%d-%H%M%S)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$backup"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bands-history.js data/bandas-bcra.json
+          git commit -m "data: reconcile official BCRA bands"
+          git push origin HEAD:main

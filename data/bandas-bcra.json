@@ -3,7 +3,7 @@
   "dataset": "REM_TRACKER_BCRA_FX_BANDS",
   "publisher": "REM Tracker (lucascepu/rem-tracker)",
   "source_of_truth": "https://github.com/lucascepu/rem-tracker",
-  "date_of_snapshot": "2026-12-16",
+  "date_of_snapshot": "2026-12-29",
   "currency": "ARS/USD",
   "unit": "pesos por USD",
   "assumptions": {
@@ -2071,42 +2071,42 @@
     },
     {
       "date": "2026-12-23",
-      "piso": 687.51,
+      "piso": 687.01,
       "techo": 2021.49,
       "status": "OFICIAL",
       "source": "BCRA"
     },
     {
       "date": "2026-12-24",
-      "piso": 687.52,
+      "piso": 686.51,
       "techo": 2022.91,
       "status": "OFICIAL",
       "source": "BCRA"
     },
     {
       "date": "2026-12-28",
-      "piso": 687.53,
+      "piso": 684.55,
       "techo": 2028.6,
       "status": "OFICIAL",
       "source": "BCRA"
     },
     {
       "date": "2026-12-29",
-      "piso": 687.54,
+      "piso": 684.05,
       "techo": 2030.03,
       "status": "OFICIAL",
       "source": "BCRA"
     },
     {
       "date": "2026-12-30",
-      "piso": 687.55,
+      "piso": 683.56,
       "techo": 2031.45,
       "status": "OFICIAL",
       "source": "BCRA"
     },
     {
       "date": "2026-12-31",
-      "piso": 687.56,
+      "piso": 683.07,
       "techo": 2032.88,
       "status": "OFICIAL",
       "source": "BCRA"
@@ -4108,7 +4108,7 @@
     {
       "month": "2026-12",
       "date": "2026-12-31",
-      "piso": 687.56,
+      "piso": 683.07,
       "techo": 2032.88,
       "status": "OFICIAL",
       "official": true,
@@ -4396,7 +4396,7 @@
       "month": "2026-12",
       "date": "2026-12-31",
       "techo": 2032.88,
-      "piso": 687.56,
+      "piso": 683.07,
       "status": "OFICIAL",
       "ipc_month": "2026-10",
       "ipc_rate_pct": 2.2

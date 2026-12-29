@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const {parseTables,merge}=require('../scripts/sync-bcra-bands');
+const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/bands-history.js'),'utf8'),ctx);
+const H=ctx.window.BANDS_HISTORY;
+// Transcription of all 40 rows published by BCRA, checked 2026-12-29.
+const dec='1 697.94 1990.51;2 697.44 1991.91;3 696.94 1993.31;4 696.44 1994.71;9 693.94 2001.72;10 693.45 2003.13;11 692.95 2004.54;14 691.46 2008.76;15 690.96 2010.17;16 690.47 2011.58;17 689.97 2013.00;18 689.48 2014.41;21 687.99 2018.66;22 687.50 2020.08;23 687.01 2021.49;24 686.51 2022.91;28 684.55 2028.60;29 684.05 2030.03;30 683.56 2031.45;31 683.07 2032.88';
+const jan='4 681.74 2036.79;5 681.41 2037.77;6 681.08 2038.74;7 680.75 2039.72;8 680.41 2040.70;11 679.42 2043.65;12 679.09 2044.63;13 678.76 2045.61;14 678.43 2046.59;15 678.10 2047.58;18 677.11 2050.53;19 676.78 2051.51;20 676.45 2052.50;21 676.12 2053.49;22 675.79 2054.47;25 674.80 2057.43;26 674.47 2058.42;27 674.14 2059.41;28 673.81 2060.40;29 673.48 2061.39';
+const table=(s,m,y,updated)=>`<p>Última actualización: ${updated}</p><table><thead><tr><th>Fecha</th><th>Banda Inferior</th><th>Banda Superior</th></tr></thead><tbody>${s.split(';').map(x=>{const [d,p,t]=x.split(' ');return `<tr><td>${d}/${m}/${y}</td><td>${p.replace('.',',')}</td><td>${t.replace('.',',')}</td></tr>`}).join('')}</tbody></table>`;
+const html=table(dec,12,2026,'2026-11-12')+table(jan,1,2027,'2026-12-15');
+const parse=s=>parseTables(s,'2026-12-29');
+const p=parse(html);
+assert.equal(p.rows.length,40);
+assert.deepEqual(JSON.parse(JSON.stringify(H.rows.filter(r=>r[0]>='2026-12-01'&&r[0]<='2027-01-29'))),p.rows);
+const snapshot={...H,rows:H.rows.filter(r=>r[0]<='2027-01-29')};
+assert.equal(merge(snapshot,p,'2026-12-29'),null);
+const corrupt={...snapshot,rows:snapshot.rows.map(r=>r[0]==='2026-12-31'?[r[0],687.56,r[2]]:r)};
+const repaired=merge(corrupt,p,'2026-12-29');
+assert.equal(JSON.stringify(repaired.rows),JSON.stringify(snapshot.rows));
+assert.equal(merge(repaired,p,'2026-12-29'),null);
+assert.throws(()=>parse('error'));
+assert.throws(()=>parse(html.replace('687,01','0,00')));
+assert.throws(()=>parse(html.replace('687,01','688,01')));
+assert.throws(()=>parse(html.replace('23/12/2026','22/12/2026')));
+assert.throws(()=>merge(snapshot,parse(html.replace(/<tr><td>23\/12\/2026<\/td>.*?<\/tr>/,'')),'2026-12-29'));
+assert.throws(()=>merge(snapshot,parse(table(dec,12,2026,'2026-11-12')),'2026-12-29'));
+const january=parseTables(table(jan,1,2027,'2026-12-15'),'2027-01-04');
+assert.equal(merge(snapshot,january,'2027-01-04'),null,'rollover must retain December history');
+console.log('Sync: 40 official observations, correction, idempotence, missing dates, duplicates, stale and invalid source checks OK');

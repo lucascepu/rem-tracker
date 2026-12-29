@@ -103,7 +103,7 @@ const decOfficial=currentH.rows.filter(r=>r[0].startsWith('2026-12'));
 const janOfficial=cutoffRows.filter(r=>r[0].startsWith('2027-01'));
 assert.equal(decOfficial.length,20);assert.equal(janOfficial.length,20);
 const digest=require('node:crypto').createHash('sha256').update(JSON.stringify([...decOfficial,...janOfficial])).digest('hex');
-assert.equal(digest,'5f2f452cc44c04c408a0cd60251a8c76b2c6acbd5e17d52985a9728b3f69cd43','40 published rows must match source exactly');
+assert.equal(digest,'1eb3cd117473ee31d69e36c99258c8ce375e0bfa5ad22f923962ae01e3e561a4','40 published rows must match source exactly');
 assert.equal(full.lastOfficial,cutoff);
 assert.equal(currentH.rows.at(-1)[0],currentH.meta.lastDate);
 assert.equal(new Set(currentH.rows.map(r=>r[0])).size,currentH.rows.length);
@@ -113,7 +113,7 @@ for(const [date,piso,techo] of cutoffRows){
   assert.equal(full.valueAt(date,'original').piso,piso);
   assert.ok(piso<techo);
 }
-assert.deepEqual([...decOfficial.at(-1)],['2026-12-31',687.56,2032.88]);
+assert.deepEqual([...decOfficial.at(-1)],['2026-12-31',683.07,2032.88]);
 assert.deepEqual([...janOfficial.at(-1)],['2027-01-29',673.48,2061.39]);
 const byNew=Object.fromEntries(full.monthly('rem','2026-12','2027-12').map(x=>[x.ym,x]));
 assert.equal(byNew['2026-12'].status,'OFICIAL');
@@ -132,7 +132,7 @@ out.push(near(byNew['2027-02'].techo,byNew['2027-01'].techo*1.019,1e-9,'techo fe
 assert.equal(byNew['2027-08'].status,'PROYECTADO IMPLÍCITO');
 const reconciliation=full.reconcile();
 // Discrepancies in published values are explicitly documented, not "corrected".
-const publishedExceptions=['2026-12-23','2026-12-24','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-04'];
+const publishedExceptions=[];
 assert.deepEqual(reconciliation.deviations.map(x=>x.date).filter(x=>x<='2027-01-29'),publishedExceptions);
 assert.ok(reconciliation.maxErrTecho<=reconciliation.tolerance);
 const projections=full.projection('rem','2027-12-31',{allDays:true});
